@@ -2,6 +2,7 @@ package com.thoigianbieu.kiemsoat;
 
 import android.content.Context;
 import android.os.Build;
+import android.util.TypedValue;
 import android.view.KeyEvent;
 import android.widget.FrameLayout;
 import android.window.OnBackInvokedCallback;
@@ -20,6 +21,11 @@ public class KhungPhu extends FrameLayout {
     public KhungPhu(Context ctx, Runnable khiQuayLai) {
         super(ctx);
         this.khiQuayLai = khiQuayLai;
+        // Nền sáng thì biểu tượng thanh trạng thái phải tối, không thì chìm mất.
+        TypedValue sang = new TypedValue();
+        if (ctx.getTheme().resolveAttribute(android.R.attr.windowLightStatusBar, sang, true) && sang.data != 0) {
+            setSystemUiVisibility(SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+        }
     }
 
     /** Android 13–15 và app chưa chuyển hẳn sang cử chỉ mới vẫn gửi phím này. */

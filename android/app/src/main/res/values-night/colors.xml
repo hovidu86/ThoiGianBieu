@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chỉ Khối màu có bản tối theo máy. Hai giao diện kia luôn như một. -->
+    <color name="a_cNen">#0E110A</color>
+    <color name="a_cThe">#1B2015</color>
+    <color name="a_cChu">#EDF1E5</color>
+    <color name="a_cChuMo">#AEB7A0</color>
+    <color name="a_cO">#2B3222</color>
+    <color name="a_cNhat">#2F4A12</color>
+    <color name="a_cNutTron">#0E110A</color>
+    <color name="a_cVach">#2B3222</color>
+    <color name="a_cVien">#808A72</color>
+    <color name="a_cNhan">#B5DF6A</color>
+    <color name="a_cTrenNhan">#16210B</color>
+    <color name="a_cLienKet">#B5DF6A</color>
+    <color name="a_cHop">#1B2015</color>
+    <color name="a_cKhoi">#2F4A12</color>
+    <color name="a_cKhoiTat">#2B3026</color>
+    <color name="a_cKhoiO">#223709</color>
+    <color name="a_cKhoiOTat">#1F241B</color>
+    <color name="a_cTrenKhoi">#E4F7C0</color>
+    <color name="a_cTrenKhoiMo">#C9E39B</color>
+    <color name="a_cSap">#E4F7C0</color>
+    <color name="a_cGio">#B5DF6A</color>
+    <color name="a_cGioTat">#9AA38C</color>
+    <color name="a_cGioNhat">#1B2C08</color>
+    <color name="a_cKim">#16210B</color>
+    <color name="a_cNenNghi">#2F4A12</color>
+    <color name="a_cDai">#B5DF6A</color>
+    <color name="a_cTrenDai">#16210B</color>
+    <color name="a_cKhoaNen">#223709</color>
+    <color name="a_cKhoaChu">#C9E39B</color>
+</resources>

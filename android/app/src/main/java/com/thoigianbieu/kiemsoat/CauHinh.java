@@ -29,6 +29,8 @@ public class CauHinh {
     public int nqPhutNghi()           { return p.getInt("nqPhutNghi", 5); }
     public int nqPhutReset()          { return p.getInt("nqPhutReset", 5); }
     public int nqCanhBaoPhut()        { return p.getInt("nqCanhBaoPhut", 2); }
+    /** Đếm ngược bao nhiêu giây trước khi nghỉ. */
+    public int nqGiayDem()            { return p.getInt("nqGiayDem", 15); }
     public String nqTuGio()           { return p.getString("nqTuGio", "00:00"); }
     public String nqDenGio()          { return p.getString("nqDenGio", "00:00"); }
     public int nqKhanCapMoiNgay()     { return p.getInt("nqKhanCapMoiNgay", 2); }
@@ -44,6 +46,7 @@ public class CauHinh {
         t.phutNghi = nqPhutNghi();
         t.phutReset = nqPhutReset();
         t.canhBao = nqCanhBaoPhut();
+        t.giayDem = nqGiayDem();
         t.tuGio = nqTuGio();
         t.denGio = nqDenGio();
         t.luotThoat = nqKhanCapMoiNgay();
@@ -60,6 +63,7 @@ public class CauHinh {
                 .putInt("nqPhutNghi", t.phutNghi)
                 .putInt("nqPhutReset", t.phutReset)
                 .putInt("nqCanhBaoPhut", t.canhBao)
+                .putInt("nqGiayDem", t.giayDem)
                 .putString("nqTuGio", t.tuGio)
                 .putString("nqDenGio", t.denGio)
                 .putInt("nqKhanCapMoiNgay", t.luotThoat)
@@ -68,6 +72,13 @@ public class CauHinh {
                 .putInt("nqCheDo", t.cheDo)
                 .apply();
     }
+
+    /** Một trong ba hằng của {@link KieuGiaoDien}. Mặc định là Mực nước. */
+    public int giaoDien() {
+        int k = p.getInt("giaoDien", KieuGiaoDien.MUC_NUOC);
+        return k >= 0 && k < KieuGiaoDien.THEME.length ? k : KieuGiaoDien.MUC_NUOC;
+    }
+    public void datGiaoDien(int kieu) { p.edit().putInt("giaoDien", kieu).apply(); }
 
     /** Người dùng đã bấm bỏ qua lời nhắc bật các quyền không bắt buộc. */
     public boolean boQuaQuyenPhu()    { return p.getBoolean("boQuaQuyenPhu", false); }

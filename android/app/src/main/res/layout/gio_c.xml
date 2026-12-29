@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mực nước: thẻ trắng, nước dâng theo thời gian còn lại, chữ nằm đè lên nước. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/c_the_gio"
+    android:elevation="1dp">
+
+    <com.thoigianbieu.kiemsoat.MucNuoc
+        android:id="@+id/nen_gio"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:vachCan="74dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/cao_c"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingTop="14dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/bieu_tuong"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_marginEnd="7dp"
+                android:importantForAccessibility="no"
+                android:tint="?attr/cTrenKhoi" />
+
+            <TextView
+                android:id="@+id/dong_chinh"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="?attr/pDam"
+                android:textColor="?attr/cTrenKhoi"
+                android:textSize="@dimen/co_dong_c" />
+
+            <Switch
+                android:id="@+id/ct_bat"
+                style="@style/CongTacLon"
+                android:layout_marginStart="10dp"
+                android:contentDescription="@string/bat_app" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <!-- Rộng vừa bằng con số, nên nhãn nằm đúng góc trên bên trái của số. -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/nhan_gio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:fontFamily="?attr/pVua"
+                    android:textColor="?attr/cTrenKhoi"
+                    android:textSize="18sp" />
+
+                <com.thoigianbieu.kiemsoat.SoLon
+                    android:id="@+id/so_gio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="?attr/pSo"
+                    android:textColor="?attr/cTrenKhoi"
+                    android:textSize="@dimen/so_c" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <include layout="@layout/so_lieu" />
+    </LinearLayout>
+</FrameLayout>

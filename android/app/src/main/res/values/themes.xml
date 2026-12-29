@@ -1,165 +1,267 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="GiaoDien" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/nen</item>
-        <item name="android:colorAccent">@color/xanh</item>
-        <item name="android:textColor">@color/chu</item>
+    <style name="GiaoDienSang" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:alertDialogTheme">@style/HopThoai</item>
     </style>
 
-    <style name="HopThoai" parent="@android:style/Theme.Material.Dialog.Alert">
+    <style name="GiaoDienToi" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Ba giao diện người dùng chọn được. Điền đủ các thuộc tính trong attrs.xml. -->
+    <style name="GiaoDien" />
+
+    <style name="GiaoDien.A" parent="GiaoDienSang">
+        <item name="android:windowBackground">@color/a_cKhoi</item>
+        <item name="android:colorAccent">@color/a_cNhan</item>
+        <item name="android:textColor">@color/a_cChu</item>
+        <item name="android:fontFamily">@font/a_thuong</item>
+        <item name="android:windowLightStatusBar">@bool/a_nen_sang</item>
+        <item name="android:alertDialogTheme">@style/HopThoai.A</item>
+        <item name="cNen">@color/a_cNen</item>
+        <item name="cThe">@color/a_cThe</item>
+        <item name="cChu">@color/a_cChu</item>
+        <item name="cChuMo">@color/a_cChuMo</item>
+        <item name="cO">@color/a_cO</item>
+        <item name="cNhat">@color/a_cNhat</item>
+        <item name="cNutTron">@color/a_cNutTron</item>
+        <item name="cVach">@color/a_cVach</item>
+        <item name="cVien">@color/a_cVien</item>
+        <item name="cNhan">@color/a_cNhan</item>
+        <item name="cTrenNhan">@color/a_cTrenNhan</item>
+        <item name="cLienKet">@color/a_cLienKet</item>
+        <item name="cHop">@color/a_cHop</item>
+        <item name="cKhoi">@color/a_cKhoi</item>
+        <item name="cKhoiTat">@color/a_cKhoiTat</item>
+        <item name="cKhoiO">@color/a_cKhoiO</item>
+        <item name="cKhoiOTat">@color/a_cKhoiOTat</item>
+        <item name="cTrenKhoi">@color/a_cTrenKhoi</item>
+        <item name="cTrenKhoiMo">@color/a_cTrenKhoiMo</item>
+        <item name="cSap">@color/a_cSap</item>
+        <item name="cThoat">@color/a_cTrenKhoi</item>
+        <item name="cGio">@color/a_cGio</item>
+        <item name="cGioTat">@color/a_cGioTat</item>
+        <item name="cGioNhat">@color/a_cGioNhat</item>
+        <item name="cKim">@color/a_cKim</item>
+        <item name="cNenNghi">@color/a_cNenNghi</item>
+        <item name="cDai">@color/a_cDai</item>
+        <item name="cTrenDai">@color/a_cTrenDai</item>
+        <item name="cKhoaNen">@color/a_cKhoaNen</item>
+        <item name="cKhoaChu">@color/a_cKhoaChu</item>
+        <item name="pThuong">@font/a_thuong</item>
+        <item name="pVua">@font/a_vua</item>
+        <item name="pDam">@font/a_dam</item>
+        <item name="pSo">@font/a_dam</item>
+        <item name="pSoDam">@font/a_dam</item>
+        <item name="bThe">30dp</item>
+        <item name="nenMuc">@drawable/a_chon</item>
+        <item name="nenCach">@drawable/a_chon</item>
+        <item name="nenNhomCach">@null</item>
+        <item name="nenNut">@drawable/nut_phu</item>
+        <item name="nenThoat">@drawable/a_nut_thoat</item>
+        <item name="nenPopup">@drawable/a_popup</item>
+        <item name="hangNhip">@layout/hang_a_xanh</item>
+        <item name="hangThuong">@layout/hang_a</item>
+        <item name="chuMuc">@color/chu_chon</item>
+        <item name="nenKhoa">@drawable/nut_khoa</item>
+        <item name="rayLon">@drawable/a_ray_lon</item>
+        <item name="numLon">@drawable/a_num_lon</item>
+        <item name="rayNho">@drawable/a_ray_nho</item>
+        <item name="numNho">@drawable/a_num_nho</item>
+        <item name="kThe">@style/The.A</item>
+        <item name="kNhom">@style/Nhom.A</item>
+        <item name="kHang">@style/Hang.A</item>
+        <item name="kNhan">@style/Nhan.A</item>
+        <item name="kNutMuc">@style/NutMuc.A</item>
+        <item name="kNutCach">@style/NutCach.A</item>
+        <item name="kc">6dp</item>
+        <item name="vachSo">@null</item>
+        <item name="kVach">@style/Vach.A</item>
+    </style>
+
+    <style name="GiaoDien.B" parent="GiaoDienToi">
+        <item name="android:windowBackground">@color/b_cNen</item>
+        <item name="android:colorAccent">@color/b_cNhan</item>
+        <item name="android:textColor">@color/b_cChu</item>
+        <item name="android:fontFamily">@font/b_thuong</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:alertDialogTheme">@style/HopThoai.B</item>
+        <item name="cNen">@color/b_cNen</item>
+        <item name="cThe">@color/b_cThe</item>
+        <item name="cChu">@color/b_cChu</item>
+        <item name="cChuMo">@color/b_cChuMo</item>
+        <item name="cO">@color/b_cO</item>
+        <item name="cNhat">@color/b_cNhat</item>
+        <item name="cNutTron">@color/b_cNutTron</item>
+        <item name="cVach">@color/b_cVach</item>
+        <item name="cVien">@color/b_cVien</item>
+        <item name="cNhan">@color/b_cNhan</item>
+        <item name="cTrenNhan">@color/b_cTrenNhan</item>
+        <item name="cLienKet">@color/b_cLienKet</item>
+        <item name="cHop">@color/b_cHop</item>
+        <item name="cKhoi">@color/b_cKhoi</item>
+        <item name="cKhoiTat">@color/b_cKhoiTat</item>
+        <item name="cKhoiO">@color/b_cKhoiO</item>
+        <item name="cKhoiOTat">@color/b_cKhoiOTat</item>
+        <item name="cTrenKhoi">@color/b_cTrenKhoi</item>
+        <item name="cTrenKhoiMo">@color/b_cTrenKhoiMo</item>
+        <item name="cSap">@color/b_cSap</item>
+        <item name="cThoat">@color/b_cTrenKhoi</item>
+        <item name="cGio">@color/b_cGio</item>
+        <item name="cGioTat">@color/b_cGioTat</item>
+        <item name="cGioNhat">@color/b_cGioNhat</item>
+        <item name="cKim">@color/b_cKim</item>
+        <item name="cNenNghi">@color/b_cNenNghi</item>
+        <item name="cDai">@color/b_cDai</item>
+        <item name="cTrenDai">@color/b_cTrenDai</item>
+        <item name="cKhoaNen">@color/b_cKhoaNen</item>
+        <item name="cKhoaChu">@color/b_cKhoaChu</item>
+        <item name="pThuong">@font/b_thuong</item>
+        <item name="pVua">@font/b_dam</item>
+        <item name="pDam">@font/b_dam</item>
+        <item name="pSo">@font/b_so</item>
+        <item name="pSoDam">@font/b_so_dam</item>
+        <item name="bThe">22dp</item>
+        <item name="nenMuc">@drawable/b_chon</item>
+        <item name="nenCach">@drawable/b_chon</item>
+        <item name="nenNhomCach">@null</item>
+        <item name="nenNut">@drawable/nut_phu_vien</item>
+        <item name="nenThoat">@drawable/b_nut_thoat</item>
+        <item name="nenPopup">@drawable/b_popup</item>
+        <item name="hangNhip">@layout/hang_b</item>
+        <item name="hangThuong">@layout/hang_b</item>
+        <item name="chuMuc">@color/chu_chon_b</item>
+        <item name="nenKhoa">@drawable/nut_khoa</item>
+        <item name="rayLon">@drawable/b_ray_lon</item>
+        <item name="numLon">@drawable/b_num_lon</item>
+        <item name="rayNho">@drawable/b_ray_nho</item>
+        <item name="numNho">@drawable/b_num_nho</item>
+        <item name="kThe">@style/The.B</item>
+        <item name="kNhom">@style/Nhom.B</item>
+        <item name="kHang">@style/Hang.B</item>
+        <item name="kNhan">@style/Nhan.B</item>
+        <item name="kNutMuc">@style/NutMuc.B</item>
+        <item name="kNutCach">@style/NutCach.B</item>
+        <item name="kc">0dp</item>
+        <item name="vachSo">@drawable/vach_dung</item>
+        <item name="kVach">@style/Vach.B</item>
+    </style>
+
+    <style name="GiaoDien.C" parent="GiaoDienSang">
+        <item name="android:windowBackground">@color/c_cNen</item>
+        <item name="android:colorAccent">@color/c_cNhan</item>
+        <item name="android:textColor">@color/c_cChu</item>
+        <item name="android:fontFamily">@font/c_thuong</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:alertDialogTheme">@style/HopThoai.C</item>
+        <item name="cNen">@color/c_cNen</item>
+        <item name="cThe">@color/c_cThe</item>
+        <item name="cChu">@color/c_cChu</item>
+        <item name="cChuMo">@color/c_cChuMo</item>
+        <item name="cO">@color/c_cO</item>
+        <item name="cNhat">@color/c_cNhat</item>
+        <item name="cNutTron">@color/c_cNutTron</item>
+        <item name="cVach">@color/c_cVach</item>
+        <item name="cVien">@color/c_cVien</item>
+        <item name="cNhan">@color/c_cNhan</item>
+        <item name="cTrenNhan">@color/c_cTrenNhan</item>
+        <item name="cLienKet">@color/c_cLienKet</item>
+        <item name="cHop">@color/c_cHop</item>
+        <item name="cKhoi">@color/c_cKhoi</item>
+        <item name="cKhoiTat">@color/c_cKhoiTat</item>
+        <item name="cKhoiO">@color/c_cKhoiO</item>
+        <item name="cKhoiOTat">@color/c_cKhoiOTat</item>
+        <item name="cTrenKhoi">@color/c_cTrenKhoi</item>
+        <item name="cTrenKhoiMo">@color/c_cTrenKhoiMo</item>
+        <item name="cSap">@color/c_cSap</item>
+        <item name="cThoat">@color/c_cNhan</item>
+        <item name="cGio">@color/c_cGio</item>
+        <item name="cGioTat">@color/c_cGioTat</item>
+        <item name="cGioNhat">@color/c_cGioNhat</item>
+        <item name="cKim">@color/c_cKim</item>
+        <item name="cNenNghi">@color/c_cNenNghi</item>
+        <item name="cDai">@color/c_cDai</item>
+        <item name="cTrenDai">@color/c_cTrenDai</item>
+        <item name="cKhoaNen">@color/c_cKhoaNen</item>
+        <item name="cKhoaChu">@color/c_cKhoaChu</item>
+        <item name="pThuong">@font/c_thuong</item>
+        <item name="pVua">@font/c_vua</item>
+        <item name="pDam">@font/c_dam</item>
+        <item name="pSo">@font/c_dam</item>
+        <item name="pSoDam">@font/c_dam</item>
+        <item name="bThe">28dp</item>
+        <item name="nenMuc">@drawable/c_o</item>
+        <item name="nenCach">@drawable/c_chon</item>
+        <item name="nenNhomCach">@drawable/c_nhom_cach</item>
+        <item name="nenNut">@drawable/nut_phu</item>
+        <item name="nenThoat">@drawable/c_nut_thoat</item>
+        <item name="nenPopup">@drawable/c_popup</item>
+        <item name="hangNhip">@layout/hang_c</item>
+        <item name="hangThuong">@layout/hang_c</item>
+        <item name="chuMuc">@color/chu_chon</item>
+        <item name="nenKhoa">@drawable/nut_khoa</item>
+        <item name="rayLon">@drawable/c_ray_lon</item>
+        <item name="numLon">@drawable/c_num_lon</item>
+        <item name="rayNho">@drawable/c_ray_nho</item>
+        <item name="numNho">@drawable/c_num_nho</item>
+        <item name="kThe">@style/The.C</item>
+        <item name="kNhom">@style/Nhom.C</item>
+        <item name="kHang">@style/Hang.C</item>
+        <item name="kNhan">@style/Nhan.C</item>
+        <item name="kNutMuc">@style/NutMuc.C</item>
+        <item name="kNutCach">@style/NutCach.C</item>
+        <item name="kc">0dp</item>
+        <item name="vachSo">@null</item>
+        <item name="kVach">@style/Vach.C</item>
+    </style>
+
+    <style name="HopThoai.A" parent="@android:style/Theme.Material.Light.Dialog.Alert">
         <item name="android:windowBackground">@drawable/hop</item>
-        <item name="android:colorAccent">@color/xanh_nhat</item>
-        <item name="android:textColorPrimary">@color/chu</item>
+        <item name="android:colorAccent">@color/a_cLienKet</item>
+        <item name="android:textColorPrimary">@color/a_cChu</item>
+        <item name="android:textColor">@color/a_cChu</item>
+        <item name="android:fontFamily">@font/a_thuong</item>
         <item name="android:buttonBarButtonStyle">@style/NutHop</item>
         <item name="android:windowMinWidthMajor">0%</item>
         <item name="android:windowMinWidthMinor">90%</item>
+        <item name="cHop">@color/a_cHop</item>
+        <item name="cLienKet">@color/a_cLienKet</item>
+        <item name="cChu">@color/a_cChu</item>
+        <item name="bThe">28dp</item>
+        <item name="pDam">@font/a_dam</item>
     </style>
 
-    <style name="NutHop" parent="@android:style/Widget.Material.Button.Borderless.Colored">
-        <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">@color/xanh_nhat</item>
-        <item name="android:textSize">15sp</item>
+    <style name="HopThoai.B" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/hop</item>
+        <item name="android:colorAccent">@color/b_cLienKet</item>
+        <item name="android:textColorPrimary">@color/b_cChu</item>
+        <item name="android:textColor">@color/b_cChu</item>
+        <item name="android:fontFamily">@font/b_thuong</item>
+        <item name="android:buttonBarButtonStyle">@style/NutHop</item>
+        <item name="android:windowMinWidthMajor">0%</item>
+        <item name="android:windowMinWidthMinor">90%</item>
+        <item name="cHop">@color/b_cHop</item>
+        <item name="cLienKet">@color/b_cLienKet</item>
+        <item name="cChu">@color/b_cChu</item>
+        <item name="bThe">28dp</item>
+        <item name="pDam">@font/b_dam</item>
     </style>
 
-    <style name="The">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginBottom">10dp</item>
-        <item name="android:background">@drawable/the</item>
-        <item name="android:orientation">vertical</item>
-        <item name="android:paddingLeft">16dp</item>
-        <item name="android:paddingTop">13dp</item>
-        <item name="android:paddingRight">16dp</item>
-        <item name="android:paddingBottom">6dp</item>
-    </style>
-
-    <style name="Nhom">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginBottom">6dp</item>
-        <item name="android:textSize">14sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/chu_mo</item>
-        <item name="android:accessibilityHeading">true</item>
-    </style>
-
-    <style name="Hang">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:gravity">center_vertical</item>
-        <item name="android:minHeight">52dp</item>
-        <item name="android:orientation">horizontal</item>
-    </style>
-
-    <style name="Nhan">
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_weight">1</item>
-        <item name="android:textSize">15sp</item>
-        <item name="android:textColor">@color/chu</item>
-    </style>
-
-    <style name="Phu">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:textSize">13sp</item>
-        <item name="android:textColor">@color/chu_mo</item>
-    </style>
-
-    <style name="Vach">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">1dp</item>
-        <item name="android:background">@color/vach</item>
-    </style>
-
-    <style name="Nut">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:minHeight">50dp</item>
-        <item name="android:minWidth">48dp</item>
-        <item name="android:paddingLeft">10dp</item>
-        <item name="android:paddingRight">10dp</item>
-        <item name="android:paddingTop">6dp</item>
-        <item name="android:paddingBottom">6dp</item>
-        <item name="android:background">@drawable/nut_phu</item>
-        <item name="android:stateListAnimator">@null</item>
-        <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">@color/chu</item>
-        <item name="android:textSize">15sp</item>
-    </style>
-
-    <style name="NutChinh" parent="Nut">
-        <item name="android:background">@drawable/nut_chinh</item>
-        <item name="android:textColor">@color/nen</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-
-    <style name="NutThoat" parent="Nut">
-        <item name="android:background">@drawable/nut_thoat</item>
-        <item name="android:textColor">@color/hong</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-
-    <!-- Nút chỉ có chữ: Đổi, Hiện, Quên mật khẩu. -->
-    <style name="NutChu" parent="Nut">
-        <item name="android:background">@drawable/nut_trong</item>
-        <item name="android:textColor">@color/xanh_nhat</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-
-    <style name="NutDau">
-        <item name="android:layout_width">48dp</item>
-        <item name="android:layout_height">48dp</item>
-        <item name="android:background">@drawable/nut_trong</item>
-        <item name="android:scaleType">center</item>
-    </style>
-
-    <style name="NutMuc" parent="Nut">
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">match_parent</item>
-        <item name="android:layout_weight">1</item>
-        <item name="android:minHeight">54dp</item>
-        <item name="android:paddingLeft">2dp</item>
-        <item name="android:paddingRight">2dp</item>
-        <item name="android:background">@drawable/nut_chon</item>
-        <item name="android:textColor">@color/chu_chon</item>
-    </style>
-
-    <style name="NutCach" parent="NutMuc">
-        <item name="android:minHeight">48dp</item>
-        <item name="android:background">@drawable/nut_chon_trong</item>
-        <item name="android:textSize">13sp</item>
-    </style>
-
-    <style name="O">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:minHeight">52dp</item>
-        <item name="android:background">@drawable/o_nhap</item>
-        <item name="android:paddingLeft">14dp</item>
-        <item name="android:paddingRight">14dp</item>
-        <item name="android:inputType">textPassword</item>
-        <item name="android:imeOptions">actionDone|flagNoExtractUi|flagNoFullscreen</item>
-        <item name="android:importantForAutofill">no</item>
-        <item name="android:textColor">@color/chu</item>
-        <item name="android:textColorHint">@color/chu_mo</item>
-        <item name="android:textSize">17sp</item>
-    </style>
-
-    <style name="CongTac">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:minHeight">48dp</item>
-        <item name="android:background">@null</item>
-        <item name="android:switchMinWidth">54dp</item>
-        <item name="android:thumb">@drawable/num_nho</item>
-        <item name="android:track">@drawable/ray_nho</item>
-        <item name="android:thumbTextPadding">0dp</item>
-        <item name="android:showText">false</item>
-        <item name="android:saveEnabled">false</item>
+    <style name="HopThoai.C" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/hop</item>
+        <item name="android:colorAccent">@color/c_cLienKet</item>
+        <item name="android:textColorPrimary">@color/c_cChu</item>
+        <item name="android:textColor">@color/c_cChu</item>
+        <item name="android:fontFamily">@font/c_thuong</item>
+        <item name="android:buttonBarButtonStyle">@style/NutHop</item>
+        <item name="android:windowMinWidthMajor">0%</item>
+        <item name="android:windowMinWidthMinor">90%</item>
+        <item name="cHop">@color/c_cHop</item>
+        <item name="cLienKet">@color/c_cLienKet</item>
+        <item name="cChu">@color/c_cChu</item>
+        <item name="bThe">28dp</item>
+        <item name="pDam">@font/c_dam</item>
     </style>
 </resources>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mực nước: đếm ngược, nước rút theo từng giây. Lề ngoài chừa chỗ cho bóng đổ. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipToPadding="false"
+    android:paddingLeft="10dp"
+    android:paddingTop="6dp"
+    android:paddingRight="10dp"
+    android:paddingBottom="16dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/nenPopup"
+        android:elevation="6dp">
+
+        <com.thoigianbieu.kiemsoat.MucNuoc
+            android:id="@+id/nen_gio"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:soSong="4" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="10dp"
+            android:paddingTop="28dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="26dp">
+
+            <com.thoigianbieu.kiemsoat.SoLon
+                android:id="@+id/so_gio"
+                android:layout_width="@dimen/rong_so_dem"
+                android:layout_height="wrap_content"
+                android:fontFamily="?attr/pSoDam"
+                android:textColor="?attr/cTrenKhoi"
+                android:textSize="@dimen/so_dem" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="9dp"
+                    android:accessibilityLiveRegion="assertive"
+                    android:fontFamily="?attr/pDam"
+                    android:text="@string/giay_nua_nghi"
+                    android:textColor="?attr/cTrenKhoi"
+                    android:textSize="19sp" />
+
+                <Button
+                    android:id="@+id/nut_thoat"
+                    style="@style/NutThoat"
+                    android:layout_width="match_parent"
+                    android:text="@string/thoat_khan_cap" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Thanh nắm: báo cho biết popup kéo đi chỗ khác được. -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/thanh_nam" />
+    </FrameLayout>
+</FrameLayout>

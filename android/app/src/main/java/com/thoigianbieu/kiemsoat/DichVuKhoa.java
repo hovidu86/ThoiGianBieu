@@ -1,5 +1,6 @@
 package com.thoigianbieu.kiemsoat;
 
+import android.annotation.SuppressLint;
 import android.app.AlarmManager;
 import android.app.KeyguardManager;
 import android.app.Notification;
@@ -13,6 +14,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ServiceInfo;
 import android.content.res.Configuration;
+import android.graphics.Insets;
 import android.graphics.PixelFormat;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
@@ -30,8 +32,11 @@ import android.provider.Settings;
 import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.WindowInsets;
 import android.view.WindowManager;
+import android.view.WindowMetrics;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -44,7 +49,7 @@ import android.widget.Toast;
  * không được tự mở Activity. Lớp phủ thì dựng lúc nào cũng được, lại nằm đè lên
  * cả màn hình chính nên bấm Home cũng không thoát.
  *
- * Diễn biến một đợt: đếm → dải cảnh báo → đếm ngược 10 giây → nghỉ. Cả ba chỗ
+ * Diễn biến một đợt: đếm → popup cảnh báo → đếm ngược → nghỉ. Cả ba chỗ
  * sau đều có nút thoát khẩn cấp, mở cùng một ô mật khẩu ({@link #moMatKhau}).
  * Mọi thứ chạy trên luồng chính nên không có tranh chấp, chỉ cần để ý thứ tự.
  */
@@ -70,8 +75,6 @@ public class DichVuKhoa extends Service {
      */
     private static final long SOAT_DAY = 10_000L;
     private static final long SOAT_THUA = 90_000L;
-    /** Đếm ngược trước khi nghỉ. Luôn cho đủ chừng này, kể cả khi đã quá hạn. */
-    private static final long DEM_NGUOC = 10_000L;
     /** Dải cảnh báo tự ẩn sau chừng này. */
     private static final long HIEN_CANH_BAO = 12_000L;
     /** Mở ô mật khẩu mà không gõ gì chừng này thì tự đóng. */
@@ -109,6 +112,8 @@ public class DichVuKhoa extends Service {
     private long hoanTuLuc;
     private boolean daGhiHoan;
     private Configuration cauHinhMan;
+    /** Popup đã được kéo tới đâu (px). keoY âm = chưa kéo, để ở chỗ mặc định. */
+    private int keoX, keoY = -1;
 
     private BroadcastReceiver batTatManHinh;
     private AudioFocusRequest tieuDiemAmThanh;
@@ -228,7 +233,7 @@ public class DichVuKhoa extends Service {
                 + ", còn " + CauHinh.doDaiGiay(Math.max(0, nq.conLai(bayGio))));
         // Đang đếm ngược mà thiết lập mới không cho thêm giờ thì đếm tiếp chỗ cũ.
         // Nếu không, gạt qua gạt lại một công tắc là hoãn nghỉ được mãi.
-        if (nq.conLai(bayGio) > DEM_NGUOC + 500) demToi = 0;
+        if (nq.conLai(bayGio) > demNguoc() + 500) demToi = 0;
         daCanhBaoDot = false;
         goLopDemNguoc();
         goLopCanhBao();
@@ -460,13 +465,13 @@ public class DichVuKhoa extends Service {
         nq.checkpoint(bayGio);
         long con = nq.conLai(bayGio);
 
-        if (demToi == 0 && con > DEM_NGUOC + 500) {
+        if (demToi == 0 && con > demNguoc() + 500) {
             canhBaoNeuToiLuc(bayGio, con);
             long cho = Math.max(SOAT_DAY, Math.min(SOAT_THUA, con / 3));
             // Đừng nhảy qua mốc cảnh báo và mốc đếm ngược.
             long toiCanhBao = con - ch.nqCanhBaoPhut() * 60_000L;
             if (!daCanhBaoDot && toiCanhBao > 0) cho = Math.min(cho, toiCanhBao);
-            return Math.max(500, Math.min(cho, con - DEM_NGUOC));
+            return Math.max(500, Math.min(cho, con - demNguoc()));
         }
 
         if (nq.nghiKhongDangKhoa()) {
@@ -490,7 +495,7 @@ public class DichVuKhoa extends Service {
             return SOAT_DAY;
         }
         if (demToi == 0) {
-            demToi = bayGio + Math.max(con, DEM_NGUOC);
+            demToi = bayGio + Math.max(con, demNguoc());
             NhatKy.ghi(this, "dem-nguoc", (demToi - bayGio) / 1000 + " giây");
             rung(150);
         }
@@ -500,6 +505,11 @@ public class DichVuKhoa extends Service {
         }
         hienDemNguoc();
         return Math.max(50, Math.min(500, demToi - bayGio));
+    }
+
+    /** Đếm ngược trước khi nghỉ. Luôn cho đủ chừng này, kể cả khi đã quá hạn. */
+    private long demNguoc() {
+        return ch.nqGiayDem() * 1000L;
     }
 
     private void hoanNghi() {
@@ -648,12 +658,10 @@ public class DichVuKhoa extends Service {
             return;
         }
         if (!nq.conLuotKhanCap()) {
-            nut.setEnabled(false);
-            nut.setText(R.string.het_luot);
-            nut.setBackgroundResource(R.drawable.nut_phu);
-            nut.setTextColor(getColor(R.color.chu_mo));
+            LopPhu.khoaNutThoat(nut);
             return;
         }
+        LopPhu.datNutThoat(nut);
         nut.setOnClickListener(v -> {
             if (SystemClock.elapsedRealtime() - hienLuc < BO_QUA_CHAM) return;
             if (mk.daDat()) {
@@ -667,7 +675,7 @@ public class DichVuKhoa extends Service {
                 nut.setText(R.string.bam_lan_nua);
                 tay.postDelayed(() -> {
                     nut.setTag(null);
-                    nut.setText(R.string.thoat_khan_cap);
+                    LopPhu.datNutThoat(nut);
                 }, 5000L);
             } else {
                 thoatKhanCap();
@@ -702,8 +710,8 @@ public class DichVuKhoa extends Service {
     private void moMatKhau(String chuSan) {
         if (lopMatKhau != null || !Settings.canDrawOverlays(this)) return;
 
-        KhungPhu khung = new KhungPhu(this, () -> dongMatKhau(true));
-        LayoutInflater.from(this).inflate(R.layout.lop_phu_mat_khau, khung, true);
+        KhungPhu khung = new KhungPhu(giaoDien(), () -> dongMatKhau(true));
+        LayoutInflater.from(khung.getContext()).inflate(R.layout.lop_phu_mat_khau, khung, true);
         final HopMatKhau hop = new HopMatKhau(khung,
                 getString(R.string.thoat_khan_cap),
                 getString(R.string.thoat_phu, nq.luotKhanCapConLai()),
@@ -756,9 +764,7 @@ public class DichVuKhoa extends Service {
         long con = nghi ? nq.conNghi(bayGio)
                 : demToi > 0 ? demToi - bayGio : nq.conLai(bayGio);
         lopMatKhau.findViewById(R.id.mk_nen).setBackgroundColor(
-                getColor(nghi ? R.color.nen : R.color.nen_mo));
-        View dai = lopMatKhau.findViewById(R.id.mk_dai);
-        dai.setBackgroundResource(nghi ? R.drawable.dai_xanh_la : R.drawable.dai_vang);
+                nghi ? KieuGiaoDien.mau(lopMatKhau.getContext(), R.attr.cNenNghi) : getColor(R.color.nen_mo));
         TextView nhan = lopMatKhau.findViewById(R.id.mk_dai_nhan);
         nhan.setText(nghi ? R.string.dang_nghi_con : R.string.con_duoc_dung);
         ((TextView) lopMatKhau.findViewById(R.id.mk_dai_gio)).setText(CauHinh.phutGiay(con));
@@ -794,12 +800,11 @@ public class DichVuKhoa extends Service {
     private boolean hienCanhBao(String tieuDe, String noi) {
         if (lopMatKhau != null) return true;
         goLopCanhBao();
-        View v = LayoutInflater.from(this).inflate(R.layout.lop_phu_canh_bao, null);
-        ((TextView) v.findViewById(R.id.cb_tieu_de)).setText(tieuDe);
-        ((TextView) v.findViewById(R.id.cb_noi)).setText(noi);
+        float phan = nq.conLai(System.currentTimeMillis()) / (ch.nqPhutDung() * 60_000f);
+        View v = LopPhu.canhBao(this, ch.giaoDien(), tieuDe, noi, phan);
         v.findViewById(R.id.cb_da_hieu).setOnClickListener(x -> goLopCanhBao());
         ganNutThoat(v.findViewById(R.id.nut_thoat));
-        if (!them(v, thamSoDai(), "canh-bao")) return false;
+        if (!themPopup(v, "canh-bao")) return false;
         lopCanhBao = v;
         tay.removeCallbacks(tuAnCanhBao);
         tay.postDelayed(tuAnCanhBao, HIEN_CANH_BAO);
@@ -815,17 +820,17 @@ public class DichVuKhoa extends Service {
     /** Thanh đếm ngược, cùng chỗ và cùng dáng với dải cảnh báo. */
     private void hienDemNguoc() {
         if (lopMatKhau != null || lopDemNguoc != null) return;
-        View v = LayoutInflater.from(this).inflate(R.layout.lop_phu_dem_nguoc, null);
-        final TextView so = v.findViewById(R.id.dem_so);
+        final int tong = ch.nqGiayDem();
+        final View v = LopPhu.demNguoc(this, ch.giaoDien(), tong);
         ganNutThoat(v.findViewById(R.id.nut_thoat));
         goLopCanhBao();
-        if (!them(v, thamSoDai(), "dem-nguoc")) return;
+        if (!themPopup(v, "dem-nguoc")) return;
         lopDemNguoc = v;
         nhipDemNguoc = new Runnable() {
             @Override
             public void run() {
                 long con = demToi - System.currentTimeMillis();
-                so.setText(String.valueOf(Math.max(0, (con + 999) / 1000)));
+                LopPhu.veDemNguoc(v, (int) Math.max(0, (con + 999) / 1000), tong);
                 tay.postDelayed(this, 200);
             }
         };
@@ -843,12 +848,9 @@ public class DichVuKhoa extends Service {
     private void hienNghi() {
         if (conTrenMan(lopNghi)) return;
         goLopNghi();
-        KhungPhu khung = new KhungPhu(this, () -> { });
-        LayoutInflater.from(this).inflate(R.layout.lop_phu_nghi, khung, true);
-        final VongDem vong = khung.findViewById(R.id.nghi_vong);
+        final KhungPhu khung = new KhungPhu(giaoDien(), () -> { });
         long daTru = ch.nqNghiDaTru();
-        TextView nhac = khung.findViewById(R.id.nghi_nhac);
-        nhac.setText(daTru > 0
+        LopPhu.nghi(khung, ch.giaoDien(), daTru > 0
                 ? getString(R.string.da_tru, CauHinh.doDaiGiay(daTru)) + "\n" + getString(R.string.loi_nhac)
                 : getString(R.string.loi_nhac));
         ganNutThoat(khung.findViewById(R.id.nut_thoat));
@@ -860,8 +862,7 @@ public class DichVuKhoa extends Service {
             public void run() {
                 long con = nq.conNghi(System.currentTimeMillis());
                 long dai = Math.max(1, Math.max(ch.nqDoDaiNghi(), con));
-                vong.dat(con / (float) dai, getColor(R.color.xanh_la), CauHinh.phutGiay(con),
-                        getString(R.string.dang_nghi),
+                LopPhu.veNghi(khung, con / (float) dai, CauHinh.phutGiay(con),
                         getString(R.string.dung_lai_luc, CauHinh.gioPhut(ch.nqKetThucNghi())));
                 tay.postDelayed(this, 500);
             }
@@ -883,22 +884,94 @@ public class DichVuKhoa extends Service {
         dongMatKhau(false);
     }
 
+    private Context giaoDien() {
+        return KieuGiaoDien.boc(this, ch.giaoDien());
+    }
+
     /**
-     * Dải ngang trên đỉnh màn hình. Không giành tiêu điểm và không cản chạm bên
+     * Popup cảnh báo và đếm ngược: nắm chỗ nào ngoài các nút cũng kéo đi được,
+     * để không che thứ đang cần xem. Hai popup dùng chung vị trí đã kéo.
+     */
+    @SuppressLint("ClickableViewAccessibility")
+    private boolean themPopup(final View v, String ten) {
+        final WindowManager.LayoutParams lp = thamSoDai();
+        if (!them(v, lp, ten)) return false;
+        // Popup này có thể cao hơn popup trước: kéo vào lại trong màn hình.
+        v.post(() -> datViTri(v, lp, lp.x, lp.y));
+        v.setOnTouchListener(new View.OnTouchListener() {
+            private float chamX, chamY;
+            private int dauX, dauY;
+
+            @Override
+            public boolean onTouch(View x, MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        chamX = e.getRawX();
+                        chamY = e.getRawY();
+                        dauX = lp.x;
+                        dauY = lp.y;
+                        // Đang kéo thì đừng tự biến mất dưới ngón tay.
+                        if (v == lopCanhBao) tay.removeCallbacks(tuAnCanhBao);
+                        break;
+                    case MotionEvent.ACTION_MOVE:
+                        datViTri(v, lp, dauX + Math.round(e.getRawX() - chamX),
+                                dauY + Math.round(e.getRawY() - chamY));
+                        keoX = lp.x;
+                        keoY = lp.y;
+                        break;
+                    case MotionEvent.ACTION_UP:
+                    case MotionEvent.ACTION_CANCEL:
+                        if (v == lopCanhBao) tay.postDelayed(tuAnCanhBao, HIEN_CANH_BAO);
+                        break;
+                    default:
+                }
+                return true;
+            }
+        });
+        return true;
+    }
+
+    /** Đặt popup, giữ trọn trong màn hình để nút thoát không bao giờ khuất. */
+    private void datViTri(View v, WindowManager.LayoutParams lp, int x, int y) {
+        if (!v.isAttachedToWindow()) return;
+        int rong, cao;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowMetrics m = wm.getMaximumWindowMetrics();
+            Insets i = m.getWindowInsets().getInsetsIgnoringVisibility(
+                    WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+            rong = m.getBounds().width() - i.left - i.right;
+            cao = m.getBounds().height() - i.top - i.bottom;
+        } else {
+            DisplayMetrics dm = getResources().getDisplayMetrics();
+            rong = dm.widthPixels;
+            cao = dm.heightPixels - dp(24);
+        }
+        int lechX = Math.max(0, (rong - v.getWidth()) / 2);
+        int xMoi = Math.max(-lechX, Math.min(lechX, x));
+        int yMoi = Math.max(0, Math.min(Math.max(0, cao - v.getHeight()), y));
+        if (xMoi == lp.x && yMoi == lp.y) return;
+        lp.x = xMoi;
+        lp.y = yMoi;
+        try { wm.updateViewLayout(v, lp); } catch (Exception ignore) { }
+    }
+
+    /**
+     * Dải ngang, mặc định ở đỉnh màn hình. Không giành tiêu điểm và không cản chạm bên
      * ngoài dải, để việc đang làm dở vẫn làm tiếp được. Không có
      * FLAG_LAYOUT_IN_SCREEN nên hệ thống tự đặt dưới thanh trạng thái và camera.
      */
     private WindowManager.LayoutParams thamSoDai() {
         DisplayMetrics dm = getResources().getDisplayMetrics();
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
-                Math.min(dm.widthPixels - dp(20), dp(420)),
+                Math.min(dm.widthPixels, dp(440)),   // đã gồm lề 10dp mỗi bên cho bóng đổ
                 WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
                         | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
                 PixelFormat.TRANSLUCENT);
         lp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
-        lp.y = dp(8);
+        lp.x = keoX;
+        lp.y = keoY < 0 ? dp(2) : keoY;
         return lp;
     }
 
@@ -961,8 +1034,11 @@ public class DichVuKhoa extends Service {
         if ((doi & (android.content.pm.ActivityInfo.CONFIG_SCREEN_SIZE
                 | android.content.pm.ActivityInfo.CONFIG_ORIENTATION
                 | android.content.pm.ActivityInfo.CONFIG_DENSITY
+                | android.content.pm.ActivityInfo.CONFIG_UI_MODE
                 | android.content.pm.ActivityInfo.CONFIG_FONT_SCALE)) == 0) return;
 
+        keoX = 0;   // khổ màn khác rồi, chỗ đã kéo không còn nghĩa
+        keoY = -1;
         if (lopMatKhau != null) {
             String chu = hopMatKhau.o.getText().toString();
             View cu = lopMatKhau;

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mặt đồng hồ. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/goc"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/cNen">
+
+    <ScrollView
+        android:id="@+id/cuon"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/le_man"
+            android:paddingRight="@dimen/le_man">
+
+            <include layout="@layout/dau_trang" />
+
+            <include layout="@layout/thong_bao" />
+
+            <include layout="@layout/gio_b" />
+
+            <include layout="@layout/nhip_b" />
+
+            <include layout="@layout/thoat_chung" />
+
+            <include layout="@layout/tat_man" />
+
+            <include layout="@layout/khac_chung" />
+
+            <include layout="@layout/giao_dien" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

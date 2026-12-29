@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Như hang_b nhưng số lớn, dùng cho hai số chính: Dùng và Nghỉ. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Hang">
+
+    <TextView
+        android:id="@+id/ten"
+        style="?attr/kNhan" />
+
+    <TextView
+        android:id="@+id/so"
+        style="@style/So"
+        android:layout_marginStart="8dp"
+        android:fontFamily="?attr/pSoDam"
+        android:includeFontPadding="false"
+        android:textSize="36dp" />
+
+    <TextView
+        style="@style/Phu"
+        android:layout_width="wrap_content"
+        android:layout_marginStart="5dp"
+        android:text="@string/phut"
+        android:textSize="16sp" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/nut_phu_vien"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+        android:id="@+id/nut_tru"
+        style="@style/NutDau"
+        android:background="@drawable/nut_trong"
+        android:layout_width="54dp"
+        android:src="@drawable/dau_tru" />
+
+        <View
+            android:layout_width="1.5dp"
+            android:layout_height="24dp"
+            android:background="?attr/cVien" />
+
+        <ImageButton
+        android:id="@+id/nut_cong"
+        style="@style/NutDau"
+        android:background="@drawable/nut_trong"
+        android:layout_width="54dp"
+        android:src="@drawable/dau_cong" />
+    </LinearLayout>
+</LinearLayout>

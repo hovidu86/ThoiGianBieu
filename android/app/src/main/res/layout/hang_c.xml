@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mực nước: tên bên trái, cụm trừ số cộng trong một viên bên phải. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Hang">
+
+    <TextView
+        android:id="@+id/ten"
+        style="?attr/kNhan"
+        android:layout_marginEnd="8dp" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/nut_phu"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+        android:id="@+id/nut_tru"
+        style="@style/NutDau"
+        android:background="@drawable/nut_trong"
+        android:src="@drawable/dau_tru" />
+
+        <TextView
+            android:id="@+id/so"
+            style="@style/So"
+            android:minWidth="66dp" />
+
+        <ImageButton
+        android:id="@+id/nut_cong"
+        style="@style/NutDau"
+        android:background="@drawable/nut_trong"
+        android:src="@drawable/dau_cong" />
+    </LinearLayout>
+</LinearLayout>

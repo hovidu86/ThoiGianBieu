@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Màn nghỉ khi màn thấp (điện thoại xoay ngang): thời gian bên trái, chữ và nút bên phải. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/cNen">
+
+    <com.thoigianbieu.kiemsoat.MatVach
+        android:id="@+id/nen_gio"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="26dp"
+        app:bo="52dp"
+        app:dai="16dp"
+        app:le="12dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="44dp"
+        android:paddingTop="32dp"
+        android:paddingRight="44dp"
+        android:paddingBottom="32dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.1"
+            android:orientation="vertical">
+
+        <TextView
+            android:text="@string/dang_nghi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:fontFamily="?attr/pDam"
+            android:gravity="center"
+            android:textColor="?attr/cTrenKhoi"
+            android:textSize="24sp" />
+
+        <com.thoigianbieu.kiemsoat.SoLon
+            android:id="@+id/so_gio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:fontFamily="?attr/pSo"
+            android:textColor="?attr/cTrenKhoi"
+            android:textSize="130dp" />
+
+        <TextView
+            android:id="@+id/nghi_luc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:fontFamily="?attr/pDam"
+            android:gravity="center"
+            android:textColor="?attr/cTrenKhoi"
+            android:textSize="20sp" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="28dp"
+            android:layout_weight="1"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+            <TextView
+            android:id="@+id/nghi_nhac"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="?attr/pVua"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp"
+            android:textColor="?attr/cTrenKhoi"
+            android:textSize="18sp" />
+
+            <Button
+            android:id="@+id/nut_thoat"
+            style="@style/NutThoat"
+            android:layout_width="match_parent"
+            android:layout_marginTop="18dp"
+            android:minHeight="58dp"
+            android:text="@string/thoat_khan_cap"
+            android:textSize="18sp" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>

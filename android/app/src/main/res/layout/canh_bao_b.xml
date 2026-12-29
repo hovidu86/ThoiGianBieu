@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mặt đồng hồ: cảnh báo trước khi hết đợt. Lề ngoài chừa chỗ cho bóng đổ. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipToPadding="false"
+    android:paddingLeft="10dp"
+    android:paddingTop="6dp"
+    android:paddingRight="10dp"
+    android:paddingBottom="16dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/nenPopup"
+        android:elevation="6dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="13dp"
+            android:paddingTop="20dp"
+            android:paddingRight="13dp"
+            android:paddingBottom="14dp">
+
+            <com.thoigianbieu.kiemsoat.HangVach
+                android:id="@+id/nen_gio"
+                android:layout_width="match_parent"
+                android:layout_height="22dp"
+                android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/cb_tieu_de"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="assertive"
+                    android:fontFamily="?attr/pDam"
+                    android:textColor="?attr/cSap"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/cb_noi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="?attr/cTrenKhoi"
+                    android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/nut_thoat"
+                    style="@style/NutThoat"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1.4"
+                    android:text="@string/thoat_khan_cap" />
+
+                <Button
+                    android:id="@+id/cb_da_hieu"
+                    style="@style/NutChinh"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:minHeight="52dp"
+                    android:text="@string/da_hieu" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Thanh nắm: báo cho biết popup kéo đi chỗ khác được. -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/thanh_nam" />
+    </FrameLayout>
+</FrameLayout>

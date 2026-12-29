@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Khối màu: mảng màu lớn, hình và số thời gian, công tắc, số liệu hôm nay. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/khoi"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/a_khoi_ngang"
+    android:orientation="vertical"
+    android:paddingLeft="24dp"
+    android:paddingRight="20dp"
+    android:paddingBottom="20dp">
+
+    <include layout="@layout/dau_trang" />
+
+    <com.thoigianbieu.kiemsoat.HinhKhoi
+        android:id="@+id/nen_gio"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="20dp"
+        android:layout_weight="1"
+        app:coBieuTuong="true" />
+
+    <TextView
+        android:id="@+id/nhan_gio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="5dp"
+        android:fontFamily="?attr/pVua"
+        android:textColor="?attr/cTrenKhoiMo"
+        android:textSize="20sp" />
+
+    <com.thoigianbieu.kiemsoat.SoLon
+        android:id="@+id/so_gio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="?attr/pSo"
+        android:gravity="start"
+        android:textColor="?attr/cTrenKhoi"
+        android:textSize="@dimen/so_a" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/dong_chinh"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="?attr/pDam"
+            android:textColor="?attr/cTrenKhoi"
+            android:textSize="19sp" />
+
+        <Switch
+            android:id="@+id/ct_bat"
+            style="@style/CongTacLon"
+            android:layout_marginStart="10dp"
+            android:contentDescription="@string/bat_app" />
+    </LinearLayout>
+
+    <com.thoigianbieu.kiemsoat.ThanhTien
+        android:id="@+id/thanh"
+        android:layout_width="match_parent"
+        android:layout_height="14dp"
+        android:layout_marginBottom="10dp" />
+
+    <include layout="@layout/so_lieu_a" />
+</LinearLayout>

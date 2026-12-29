@@ -1,25 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="nen">#0B1121</color>
+    <!-- Lớp mờ sau ô mật khẩu, và nền biểu tượng app. -->
     <color name="nen_mo">#B3040811</color>
-    <color name="nen_the">#172031</color>
-    <color name="nen_hop">#1C2941</color>
-    <color name="nen_o">#0F1829</color>
-    <color name="nut">#243049</color>
-    <color name="vach">#243049</color>
-    <color name="vong_nen">#2A3853</color>
-    <!-- Viền ô nhập phải đạt tương phản 3:1 với nền hộp. -->
-    <color name="vien_o">#7488A6</color>
+    <color name="nen">#0B1121</color>
 
-    <color name="chu">#F1F5F9</color>
-    <color name="chu_mo">#A8B5C8</color>
+    <!-- A. Khối màu, bản sáng. Bản tối ở values-night. -->
+    <color name="a_cNen">#EFF2E8</color>
+    <color name="a_cThe">#FFFFFF</color>
+    <color name="a_cChu">#16210B</color>
+    <color name="a_cChuMo">#55604A</color>
+    <color name="a_cO">#E8ECDD</color>
+    <color name="a_cNhat">#CDEB95</color>
+    <color name="a_cNutTron">#FFFFFF</color>
+    <color name="a_cVach">#DDE2D3</color>
+    <color name="a_cVien">#7A856C</color>
+    <color name="a_cNhan">#16210B</color>
+    <color name="a_cTrenNhan">#FFFFFF</color>
+    <color name="a_cLienKet">#3F6B12</color>
+    <color name="a_cHop">#FFFFFF</color>
+    <color name="a_cKhoi">#B5DF6A</color>
+    <color name="a_cKhoiTat">#CDD3C1</color>
+    <color name="a_cKhoiO">#C9EA8D</color>
+    <color name="a_cKhoiOTat">#DDE2D3</color>
+    <color name="a_cTrenKhoi">#16210B</color>
+    <color name="a_cTrenKhoiMo">#2C3B19</color>
+    <color name="a_cSap">#16210B</color>
+    <color name="a_cGio">#16210B</color>
+    <color name="a_cGioTat">#1B2013</color>
+    <color name="a_cGioNhat">#8DB74A</color>
+    <color name="a_cKim">#B5DF6A</color>
+    <color name="a_cNenNghi">#B5DF6A</color>
+    <color name="a_cDai">#16210B</color>
+    <color name="a_cTrenDai">#FFFFFF</color>
+    <color name="a_cKhoaNen">#C9EA8D</color>
+    <color name="a_cKhoaChu">#2C3B19</color>
 
-    <!-- Xanh: bình thường. Vàng: sắp hết. Xanh lá: đang nghỉ. Hồng: thoát khẩn cấp. -->
-    <color name="xanh">#60A5FA</color>
-    <color name="xanh_nhat">#8FC0FF</color>
-    <color name="vang">#FBBF24</color>
-    <color name="xanh_la">#34D399</color>
-    <color name="hong">#FFA9B5</color>
-    <color name="nen_thoat">#35202E</color>
-    <color name="vien_thoat">#A85468</color>
+    <!-- B. Mặt đồng hồ -->
+    <color name="b_cNen">#000000</color>
+    <color name="b_cThe">#000000</color>
+    <color name="b_cChu">#F4F4F1</color>
+    <color name="b_cChuMo">#A3A39D</color>
+    <color name="b_cO">#1E1E1C</color>
+    <color name="b_cNhat">#000000</color>
+    <color name="b_cNutTron">#000000</color>
+    <color name="b_cVach">#30302E</color>
+    <color name="b_cVien">#7C7C76</color>
+    <color name="b_cNhan">#F4F4F1</color>
+    <color name="b_cTrenNhan">#000000</color>
+    <color name="b_cLienKet">#F4F4F1</color>
+    <color name="b_cHop">#161615</color>
+    <color name="b_cKhoi">#000000</color>
+    <color name="b_cKhoiTat">#000000</color>
+    <color name="b_cKhoiO">#000000</color>
+    <color name="b_cKhoiOTat">#000000</color>
+    <color name="b_cTrenKhoi">#F4F4F1</color>
+    <color name="b_cTrenKhoiMo">#A3A39D</color>
+    <color name="b_cSap">#FF7A1A</color>
+    <color name="b_cGio">#F4F4F1</color>
+    <color name="b_cGioTat">#5A5A55</color>
+    <color name="b_cGioNhat">#5A5A55</color>
+    <color name="b_cKim">#FF7A1A</color>
+    <color name="b_cNenNghi">#000000</color>
+    <color name="b_cDai">#FF7A1A</color>
+    <color name="b_cTrenDai">#000000</color>
+    <color name="b_cKhoaNen">#1E1E1C</color>
+    <color name="b_cKhoaChu">#C9C9C3</color>
+
+    <!-- C. Mực nước -->
+    <color name="c_nen_nghi_tren">#F4FAFB</color>
+    <color name="c_cNen">#E3EFF2</color>
+    <color name="c_cThe">#FFFFFF</color>
+    <color name="c_cChu">#0B2C36</color>
+    <color name="c_cChuMo">#476069</color>
+    <color name="c_cO">#EDF5F7</color>
+    <color name="c_cNhat">#EDF5F7</color>
+    <color name="c_cNutTron">#FFFFFF</color>
+    <color name="c_cVach">#DCEBEF</color>
+    <color name="c_cVien">#6B858E</color>
+    <color name="c_cNhan">#0D6478</color>
+    <color name="c_cTrenNhan">#FFFFFF</color>
+    <color name="c_cLienKet">#0D6478</color>
+    <color name="c_cHop">#FFFFFF</color>
+    <color name="c_cKhoi">#FFFFFF</color>
+    <color name="c_cKhoiTat">#FFFFFF</color>
+    <color name="c_cKhoiO">#FFFFFF</color>
+    <color name="c_cKhoiOTat">#FFFFFF</color>
+    <color name="c_cTrenKhoi">#0B2C36</color>
+    <color name="c_cTrenKhoiMo">#123F4B</color>
+    <color name="c_cSap">#0B2C36</color>
+    <color name="c_cGio">#8AD0DF</color>
+    <color name="c_cGioTat">#8FA9B1</color>
+    <color name="c_cGioNhat">#C4E6ED</color>
+    <color name="c_cKim">#8AD0DF</color>
+    <color name="c_cNenNghi">#8AD0DF</color>
+    <color name="c_cDai">#0D6478</color>
+    <color name="c_cTrenDai">#FFFFFF</color>
+    <color name="c_cKhoaNen">#E3EFF2</color>
+    <color name="c_cKhoaChu">#476069</color>
 </resources>

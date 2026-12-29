@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hai cột và đủ cao: phần thời gian lớn hơn. -->
+<resources>
+    <dimen name="so_a">150dp</dimen>
+    <dimen name="cao_b">440dp</dimen>
+    <dimen name="so_b">176dp</dimen>
+    <dimen name="bo_b">74dp</dimen>
+    <dimen name="vach_b">18dp</dimen>
+    <dimen name="cao_c">316dp</dimen>
+    <dimen name="so_c">176dp</dimen>
+    <dimen name="co_dong_c">24sp</dimen>
+    <dimen name="so_nghi_b">200dp</dimen>
+    <dimen name="so_nghi_c">180dp</dimen>
+</resources>

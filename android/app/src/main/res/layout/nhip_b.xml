@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="?attr/kThe">
+
+    <TextView
+        style="?attr/kNhom"
+        android:text="@string/nhom_nhip" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/muc_1"
+            style="?attr/kNutMuc" />
+
+        <Button
+            android:id="@+id/muc_2"
+            style="?attr/kNutMuc" />
+
+        <Button
+            android:id="@+id/muc_3"
+            style="?attr/kNutMuc" />
+
+        <Button
+            android:id="@+id/muc_4"
+            style="?attr/kNutMuc" />
+    </LinearLayout>
+
+    <include
+        android:id="@+id/ts_dung"
+        layout="@layout/hang_b_lon" />
+
+    <View style="?attr/kVach" />
+
+    <include
+        android:id="@+id/ts_nghi"
+        layout="@layout/hang_b_lon" />
+
+    <View style="?attr/kVach" />
+
+    <include
+        android:id="@+id/ts_canh_bao"
+        layout="?attr/hangNhip" />
+
+    <View style="?attr/kVach" />
+
+    <include
+        android:id="@+id/ts_dem"
+        layout="?attr/hangNhip" />
+
+</LinearLayout>

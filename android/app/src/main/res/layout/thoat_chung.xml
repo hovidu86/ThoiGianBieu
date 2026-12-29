@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="?attr/kThe">
+
+    <TextView
+        style="?attr/kNhom"
+        android:text="@string/nhom_thoat" />
+
+    <include
+        android:id="@+id/ts_luot"
+        layout="?attr/hangThuong" />
+
+    <View style="?attr/kVach" />
+
+    <LinearLayout style="?attr/kHang">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                style="?attr/kNhan"
+                android:layout_width="match_parent"
+                android:layout_weight="0"
+                android:text="@string/mat_khau" />
+
+            <TextView
+                android:id="@+id/mk_ghi_chu"
+                style="@style/Phu"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/nut_mat_khau"
+            style="@style/Nut"
+            android:layout_marginStart="8dp"
+            android:text="@string/nut_doi" />
+    </LinearLayout>
+</LinearLayout>

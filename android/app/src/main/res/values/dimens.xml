@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Màn hẹp dưới 360dp, như màn ngoài của máy gập khi phóng to hiển thị. -->
+<resources>
+    <dimen name="co_muc">15sp</dimen>
+    <dimen name="co_muc_b">17sp</dimen>
+    <dimen name="co_cach_b">16sp</dimen>
+    <dimen name="le_man">10dp</dimen>
+    <dimen name="hinh_a">88dp</dimen>
+    <dimen name="so_a">104dp</dimen>
+    <dimen name="cao_b">232dp</dimen>
+    <dimen name="so_b">138dp</dimen>
+    <dimen name="bo_b">58dp</dimen>
+    <dimen name="vach_b">12dp</dimen>
+    <dimen name="cao_c">276dp</dimen>
+    <dimen name="so_c">108dp</dimen>
+    <dimen name="co_dong_c">17sp</dimen>
+    <dimen name="so_nghi_b">160dp</dimen>
+    <dimen name="so_nghi_c">138dp</dimen>
+    <dimen name="so_dem">92dp</dimen>
+    <dimen name="rong_so_dem">104dp</dimen>
+    <dimen name="hinh_dem">106dp</dimen>
+    <dimen name="co_so_o">26dp</dimen>
+    <dimen name="co_nghi_luc">16sp</dimen>
+</resources>

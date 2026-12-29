@@ -24,9 +24,9 @@
         android:layout_marginLeft="2dp"
         android:layout_marginRight="2dp"
         android:text=":"
-        android:textColor="@color/chu"
+        android:textColor="?attr/cChu"
         android:textSize="26sp"
-        android:textStyle="bold" />
+        android:fontFamily="?attr/pDam" />
 
     <NumberPicker
         android:id="@+id/np_phut"

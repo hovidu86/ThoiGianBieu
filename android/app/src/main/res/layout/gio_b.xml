@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mặt đồng hồ: 60 vạch quanh số thời gian, rồi công tắc và số liệu hôm nay. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/cao_b">
+
+        <com.thoigianbieu.kiemsoat.MatVach
+            android:id="@+id/nen_gio"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:bo="@dimen/bo_b"
+            app:dai="@dimen/vach_b"
+            app:le="6dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingLeft="38dp"
+            android:paddingRight="38dp">
+
+            <!-- Rộng vừa bằng con số, nên nhãn nằm đúng góc trên bên trái của số. -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/nhan_gio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:textColor="?attr/cTrenKhoiMo"
+                    android:textSize="17sp" />
+
+                <com.thoigianbieu.kiemsoat.SoLon
+                    android:id="@+id/so_gio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="?attr/pSo"
+                    android:textColor="?attr/cTrenKhoi"
+                    android:textSize="@dimen/so_b" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/dong_chinh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="?attr/pDam"
+                android:gravity="center"
+                android:textColor="?attr/cTrenKhoi"
+                android:textSize="20sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="54dp"
+        android:orientation="horizontal">
+
+        <TextView
+            style="?attr/kNhan"
+            android:fontFamily="?attr/pDam"
+            android:importantForAccessibility="no"
+            android:text="@string/bat_app" />
+
+        <Switch
+            android:id="@+id/ct_bat"
+            style="@style/CongTacLon"
+            android:layout_marginStart="10dp"
+            android:contentDescription="@string/bat_app" />
+    </LinearLayout>
+
+    <include
+        layout="@layout/so_lieu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="8dp" />
+</LinearLayout>

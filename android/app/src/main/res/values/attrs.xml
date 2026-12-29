@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thuộc tính mà mỗi giao diện tự điền; layout chỉ nhắc tới tên ở đây. -->
+<resources>
+    <attr name="cNen" format="color" />
+    <attr name="cThe" format="color" />
+    <attr name="cChu" format="color" />
+    <attr name="cChuMo" format="color" />
+    <attr name="cO" format="color" />
+    <attr name="cNhat" format="color" />
+    <attr name="cNutTron" format="color" />
+    <attr name="cVach" format="color" />
+    <attr name="cVien" format="color" />
+    <attr name="cNhan" format="color" />
+    <attr name="cTrenNhan" format="color" />
+    <attr name="cLienKet" format="color" />
+    <attr name="cHop" format="color" />
+    <attr name="cKhoi" format="color" />
+    <attr name="cKhoiTat" format="color" />
+    <attr name="cKhoiO" format="color" />
+    <attr name="cKhoiOTat" format="color" />
+    <attr name="cTrenKhoi" format="color" />
+    <attr name="cTrenKhoiMo" format="color" />
+    <attr name="cSap" format="color" />
+    <attr name="cThoat" format="color" />
+    <attr name="cGio" format="color" />
+    <attr name="cGioTat" format="color" />
+    <attr name="cGioNhat" format="color" />
+    <attr name="cKim" format="color" />
+    <attr name="cNenNghi" format="color" />
+    <attr name="cDai" format="color" />
+    <attr name="cTrenDai" format="color" />
+    <attr name="cKhoaNen" format="color" />
+    <attr name="cKhoaChu" format="color" />
+    <attr name="pThuong" format="reference" />
+    <attr name="pVua" format="reference" />
+    <attr name="pDam" format="reference" />
+    <attr name="pSo" format="reference" />
+    <attr name="pSoDam" format="reference" />
+    <attr name="bThe" format="dimension" />
+    <attr name="kThe" format="reference" />
+    <attr name="kNhom" format="reference" />
+    <attr name="kHang" format="reference" />
+    <attr name="kNhan" format="reference" />
+    <attr name="kPhu" format="reference" />
+    <attr name="kVach" format="reference" />
+    <attr name="kNut" format="reference" />
+    <attr name="kNutChinh" format="reference" />
+    <attr name="kNutChu" format="reference" />
+    <attr name="kNutThoat" format="reference" />
+    <attr name="kNutMuc" format="reference" />
+    <attr name="kNutCach" format="reference" />
+    <attr name="kO" format="reference" />
+    <attr name="nenMuc" format="reference" />
+    <attr name="nenCach" format="reference" />
+    <attr name="nenNhomCach" format="reference" />
+    <attr name="nenNut" format="reference" />
+    <attr name="nenThoat" format="reference" />
+    <attr name="nenKhoa" format="reference" />
+    <attr name="nenPopup" format="reference" />
+    <attr name="rayLon" format="reference" />
+    <attr name="numLon" format="reference" />
+    <attr name="rayNho" format="reference" />
+    <attr name="numNho" format="reference" />
+    <attr name="chuMuc" format="reference" />
+    <attr name="kc" format="dimension" />
+    <attr name="vachSo" format="reference" />
+    <attr name="hangNhip" format="reference" />
+    <attr name="hangThuong" format="reference" />
+
+    <declare-styleable name="SoLon">
+        <attr name="android:textSize" />
+        <attr name="android:textColor" />
+        <attr name="android:fontFamily" />
+        <attr name="android:gravity" />
+    </declare-styleable>
+
+    <declare-styleable name="HinhKhoi">
+        <attr name="coBieuTuong" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="MatVach">
+        <attr name="bo" format="dimension" />
+        <attr name="le" format="dimension" />
+        <attr name="dai" format="dimension" />
+    </declare-styleable>
+
+    <declare-styleable name="MucNuoc">
+        <attr name="soSong" format="integer" />
+        <attr name="vachCan" format="dimension" />
+    </declare-styleable>
+</resources>

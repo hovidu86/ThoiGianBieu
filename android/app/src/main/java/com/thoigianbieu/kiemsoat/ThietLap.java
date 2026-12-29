@@ -10,12 +10,17 @@ public class ThietLap {
     public static final int NGHI_TOI_DA = 60;
     public static final int CANH_BAO_TOI_DA = 10;
     public static final int LUOT_TOI_DA = 10;
+    /** Đếm ngược trước khi nghỉ: 10, 15, 20, 25, 30 giây. */
+    public static final int DEM_IT_NHAT = 10;
+    public static final int DEM_TOI_DA = 30;
+    public static final int DEM_BUOC = 5;
 
     public boolean bat;
     public int phutDung = 15;
     public int phutNghi = 5;
     public int phutReset = 5;
     public int canhBao = 2;
+    public int giayDem = 15;
     public String tuGio = "00:00";
     public String denGio = "00:00";
     public int luotThoat = 2;
@@ -30,6 +35,7 @@ public class ThietLap {
         t.phutNghi = phutNghi;
         t.phutReset = phutReset;
         t.canhBao = canhBao;
+        t.giayDem = giayDem;
         t.tuGio = tuGio;
         t.denGio = denGio;
         t.luotThoat = luotThoat;
@@ -42,6 +48,7 @@ public class ThietLap {
     public boolean giong(ThietLap k) {
         return bat == k.bat && phutDung == k.phutDung && phutNghi == k.phutNghi
                 && phutReset == k.phutReset && canhBao == k.canhBao
+                && giayDem == k.giayDem
                 && cungKhung(k) && luotThoat == k.luotThoat
                 && khongKhoaKhiGoi == k.khongKhoaKhiGoi && dungNhac == k.dungNhac
                 && cheDo == k.cheDo;
@@ -67,6 +74,7 @@ public class ThietLap {
         phutNghi = kep(phutNghi, 1, NGHI_TOI_DA);
         phutReset = kep(phutReset, phutNghi, Math.max(phutNghi, NGHI_TOI_DA));
         canhBao = kep(canhBao, 0, Math.min(CANH_BAO_TOI_DA, phutDung - 1));
+        giayDem = kep(giayDem / DEM_BUOC * DEM_BUOC, DEM_IT_NHAT, DEM_TOI_DA);
         luotThoat = kep(luotThoat, 0, LUOT_TOI_DA);
     }
 

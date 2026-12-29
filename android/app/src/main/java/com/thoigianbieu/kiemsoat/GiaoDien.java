@@ -25,38 +25,42 @@ public class GiaoDien {
      * không có cách tắt. Không tự chừa thì tên app nằm lọt dưới đồng hồ và biểu
      * tượng pin — đúng lỗi đã thấy trên máy thật.
      */
-    public static void chuaChoThanhHeThong(final View goc, final View tren, final View duoi) {
-        final int demTren = tren == null ? 0 : tren.getPaddingTop();
-        final int demDuoi = duoi == null ? 0 : duoi.getPaddingBottom();
+    public static void chuaChoThanhHeThong(final View goc, final View[] tren, final View[] duoi) {
+        final int[] demTren = new int[tren.length], demDuoi = new int[duoi.length];
+        for (int i = 0; i < tren.length; i++) demTren[i] = tren[i].getPaddingTop();
+        for (int i = 0; i < duoi.length; i++) demDuoi[i] = duoi[i].getPaddingBottom();
 
-        goc.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
-            @Override
-            public WindowInsets onApplyWindowInsets(View v, WindowInsets ins) {
-                int cao, thap;
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    Insets i = ins.getInsets(WindowInsets.Type.systemBars()
-                            | WindowInsets.Type.displayCutout()
-                            // Tính cả bàn phím: cửa sổ vẽ tràn viền thì hệ thống
-                            // không tự co nữa, không cộng vào đây là bàn phím che
-                            // mất ô nhập ở cuối trang.
-                            | WindowInsets.Type.ime());
-                    cao = i.top;
-                    thap = i.bottom;
-                } else {
-                    cao = ins.getSystemWindowInsetTop();
-                    thap = ins.getSystemWindowInsetBottom();
-                }
-                if (tren != null) {
-                    tren.setPadding(tren.getPaddingLeft(), demTren + cao,
-                            tren.getPaddingRight(), tren.getPaddingBottom());
-                }
-                if (duoi != null) {
-                    duoi.setPadding(duoi.getPaddingLeft(), duoi.getPaddingTop(),
-                            duoi.getPaddingRight(), demDuoi + thap);
-                    cuonToiODangGo(duoi);
-                }
-                return ins;
+        goc.setOnApplyWindowInsetsListener((v, ins) -> {
+            int cao, thap, trai, phai;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                Insets i = ins.getInsets(WindowInsets.Type.systemBars()
+                        | WindowInsets.Type.displayCutout()
+                        // Tính cả bàn phím: cửa sổ vẽ tràn viền thì hệ thống
+                        // không tự co nữa, không cộng vào đây là bàn phím che
+                        // mất ô nhập ở cuối trang.
+                        | WindowInsets.Type.ime());
+                cao = i.top;
+                thap = i.bottom;
+                trai = i.left;
+                phai = i.right;
+            } else {
+                cao = ins.getSystemWindowInsetTop();
+                thap = ins.getSystemWindowInsetBottom();
+                trai = ins.getSystemWindowInsetLeft();
+                phai = ins.getSystemWindowInsetRight();
             }
+            // Xoay ngang thì camera và thanh điều hướng nằm ở cạnh bên.
+            goc.setPadding(trai, goc.getPaddingTop(), phai, goc.getPaddingBottom());
+            for (int i = 0; i < tren.length; i++) {
+                View t = tren[i];
+                t.setPadding(t.getPaddingLeft(), demTren[i] + cao, t.getPaddingRight(), t.getPaddingBottom());
+            }
+            for (int i = 0; i < duoi.length; i++) {
+                View d = duoi[i];
+                d.setPadding(d.getPaddingLeft(), d.getPaddingTop(), d.getPaddingRight(), demDuoi[i] + thap);
+                cuonToiODangGo(d);
+            }
+            return ins;
         });
         goc.requestApplyInsets();
     }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Biểu tượng thanh trạng thái màu tối khi nền sáng. -->
+    <bool name="a_nen_sang">true</bool>
+</resources>

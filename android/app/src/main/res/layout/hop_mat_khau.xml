@@ -12,9 +12,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:accessibilityHeading="true"
-        android:textColor="@color/chu"
+        android:textColor="?attr/cChu"
         android:textSize="19sp"
-        android:textStyle="bold" />
+        android:fontFamily="?attr/pDam" />
 
     <TextView
         android:id="@+id/mk_phu"
@@ -45,7 +45,7 @@
         style="@style/Phu"
         android:layout_marginTop="8dp"
         android:accessibilityLiveRegion="assertive"
-        android:textColor="@color/hong"
+        android:textColor="?attr/cLienKet"
         android:textSize="14sp"
         android:visibility="gone" />
 
@@ -61,17 +61,14 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="@string/mk_huy"
-            android:background="@drawable/nut_hop" />
+            android:text="@string/mk_huy" />
 
         <Button
             android:id="@+id/mk_dong_y"
-            style="@style/NutThoat"
+            style="@style/NutChinh"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_marginStart="8dp"
-            android:layout_weight="1.3"
-            android:background="@drawable/nut_thoat_dam"
-            android:textColor="#2A0A12" />
+            android:layout_weight="1.3" />
     </LinearLayout>
 </LinearLayout>

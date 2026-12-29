@@ -15,9 +15,9 @@
             android:id="@+id/dmk_tieu_de"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/chu"
+            android:textColor="?attr/cChu"
             android:textSize="19sp"
-            android:textStyle="bold" />
+            android:fontFamily="?attr/pDam" />
 
         <TextView
             style="@style/Phu"
@@ -74,7 +74,7 @@
             style="@style/Phu"
             android:layout_marginBottom="6dp"
             android:accessibilityLiveRegion="assertive"
-            android:textColor="@color/hong"
+            android:textColor="?attr/cLienKet"
             android:textSize="14sp"
             android:visibility="gone" />
 
@@ -89,8 +89,7 @@
                 style="@style/Nut"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:text="@string/mk_huy"
-                android:background="@drawable/nut_hop" />
+                android:text="@string/mk_huy" />
 
             <Button
                 android:id="@+id/dmk_luu"

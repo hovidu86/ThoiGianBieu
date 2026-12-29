@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="?attr/kThe">
+
+    <TextView
+        style="?attr/kNhom"
+        android:text="@string/nhom_thoat" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/ts_luot"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1.55"
+            android:background="@drawable/a_o_trai_xam"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingLeft="6dp"
+            android:paddingTop="7dp"
+            android:paddingRight="6dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:id="@+id/ten"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="?attr/pVua"
+                android:textColor="?attr/cChu"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/nut_tru"
+                    style="@style/NutDau"
+                    android:background="@drawable/nut_tron"
+                    android:src="@drawable/dau_tru" />
+
+                <TextView
+                    android:id="@+id/so"
+                    style="@style/So"
+                    android:layout_width="0dp"
+                    android:layout_weight="1" />
+
+                <ImageButton
+                    android:id="@+id/nut_cong"
+                    style="@style/NutDau"
+                    android:background="@drawable/nut_tron"
+                    android:src="@drawable/dau_cong" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/a_o_phai_xam"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingLeft="8dp"
+            android:paddingTop="7dp"
+            android:paddingRight="8dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="?attr/pVua"
+                android:text="@string/mat_khau"
+                android:textColor="?attr/cChu"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/nut_mat_khau"
+                style="@style/Nut"
+                android:layout_width="match_parent"
+                android:minHeight="48dp"
+                android:background="@drawable/nut_trang"
+                android:text="@string/nut_doi"
+                android:textColor="?attr/cChu" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/mk_ghi_chu"
+        style="@style/Phu"
+        android:layout_marginTop="6dp"
+        android:paddingLeft="6dp"
+        android:visibility="gone" />
+</LinearLayout>

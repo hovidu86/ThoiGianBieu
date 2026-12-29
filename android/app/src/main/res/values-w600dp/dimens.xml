@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hai cột: máy gập đã mở, máy tính bảng, điện thoại xoay ngang. -->
+<resources>
+    <dimen name="le_man">20dp</dimen>
+    <dimen name="co_muc">15sp</dimen>
+    <dimen name="co_muc_b">17sp</dimen>
+</resources>

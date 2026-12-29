@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Khối màu: tên, nút trừ, số, nút cộng, trong một khối bo tròn. Điều khiển bằng TangGiam. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Hang"
+    android:layout_marginBottom="6dp"
+    android:background="@drawable/a_hang_xanh"
+    android:paddingLeft="18dp"
+    android:paddingTop="4dp"
+    android:paddingRight="4dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:id="@+id/ten"
+        style="?attr/kNhan" />
+
+    <ImageButton
+        android:id="@+id/nut_tru"
+        style="@style/NutDau"
+        android:background="@drawable/nut_tron"
+        android:src="@drawable/dau_tru" />
+
+    <TextView
+        android:id="@+id/so"
+        style="@style/So"
+        android:minWidth="74dp"
+        android:paddingLeft="5dp"
+        android:paddingRight="5dp" />
+
+    <ImageButton
+        android:id="@+id/nut_cong"
+        style="@style/NutDau"
+        android:background="@drawable/nut_tron"
+        android:src="@drawable/dau_cong" />
+</LinearLayout>

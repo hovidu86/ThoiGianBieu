@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ô số lớn với nút trừ và cộng hai bên, dùng ở Khối màu và Mực nước. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingLeft="5dp"
+    android:paddingTop="6dp"
+    android:paddingRight="5dp"
+    android:paddingBottom="7dp">
+
+    <TextView
+        android:id="@+id/ten"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="?attr/pVua"
+        android:textColor="?attr/cChu"
+        android:textSize="15sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/nut_tru"
+            style="@style/NutDau"
+            android:background="@drawable/nut_tron"
+            android:src="@drawable/dau_tru" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/so"
+                style="@style/So"
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:autoSizeMaxTextSize="@dimen/co_so_o"
+                android:autoSizeMinTextSize="14dp"
+                android:autoSizeStepGranularity="1dp"
+                android:autoSizeTextType="uniform"
+                android:includeFontPadding="false" />
+
+            <TextView
+                style="@style/Phu"
+                android:layout_width="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/phut" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/nut_cong"
+            style="@style/NutDau"
+            android:background="@drawable/nut_tron"
+            android:src="@drawable/dau_cong" />
+    </LinearLayout>
+</LinearLayout>

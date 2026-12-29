@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kiểu của từng thành phần. Đuôi .A .B .C là phần riêng của mỗi giao diện. -->
+<resources>
+    <style name="NutHop" parent="@android:style/Widget.Material.Button.Borderless.Colored">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">?attr/cLienKet</item>
+        <item name="android:fontFamily">?attr/pDam</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="The">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/the</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="The.A">
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+    <style name="The.B">
+        <item name="android:background">@null</item>
+        <item name="android:paddingBottom">2dp</item>
+    </style>
+    <style name="The.C">
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:paddingLeft">14dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingRight">14dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <style name="Nhom">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/cChuMo</item>
+        <item name="android:fontFamily">?attr/pVua</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+    <style name="Nhom.A">
+        <item name="android:paddingLeft">6dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+    <style name="Nhom.B">
+        <item name="android:background">@drawable/b_dau_nhom</item>
+        <item name="android:paddingTop">8dp</item>
+    </style>
+    <style name="Nhom.C">
+        <item name="android:layout_marginBottom">5dp</item>
+    </style>
+
+    <style name="Hang">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+    <style name="Hang.A">
+        <item name="android:paddingLeft">6dp</item>
+    </style>
+    <style name="Hang.B" />
+    <style name="Hang.C" />
+
+    <style name="Nhan">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">16.5sp</item>
+        <item name="android:textColor">?attr/cChu</item>
+        <item name="android:fontFamily">?attr/pVua</item>
+    </style>
+    <style name="Nhan.A">
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="Nhan.B">
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">?attr/pThuong</item>
+    </style>
+    <style name="Nhan.C" />
+
+    <!-- Tên app -->
+    <style name="TenApp" parent="Nhan">
+        <item name="android:textSize">23sp</item>
+        <item name="android:textColor">?attr/cTrenKhoi</item>
+        <item name="android:fontFamily">?attr/pDam</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+
+    <style name="Phu">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">?attr/cChuMo</item>
+    </style>
+
+    <style name="Vach">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">?attr/cVach</item>
+    </style>
+    <!-- Chỉ Mặt đồng hồ chia hàng bằng đường kẻ. -->
+    <style name="Vach.A"><item name="android:visibility">gone</item></style>
+    <style name="Vach.B" />
+    <style name="Vach.C"><item name="android:visibility">gone</item></style>
+
+    <!-- Số trong các hàng tăng giảm -->
+    <style name="So">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">?attr/cChu</item>
+        <item name="android:fontFamily">?attr/pDam</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <!-- Ba số liệu trong ngày -->
+    <style name="SoLieu">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">?attr/cTrenKhoi</item>
+        <item name="android:fontFamily">?attr/pDam</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="SoLieuPhu" parent="SoLieu">
+        <item name="android:maxLines">2</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/cTrenKhoiMo</item>
+        <item name="android:fontFamily">?attr/pVua</item>
+    </style>
+
+    <style name="Nut">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:minWidth">64dp</item>
+        <item name="android:paddingLeft">13dp</item>
+        <item name="android:paddingRight">13dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:background">?attr/nenNut</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/cLienKet</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">?attr/pDam</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="NutChinh" parent="Nut">
+        <item name="android:background">@drawable/nut_chinh</item>
+        <item name="android:textColor">?attr/cTrenNhan</item>
+    </style>
+
+    <style name="NutThoat" parent="Nut">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:background">?attr/nenThoat</item>
+        <item name="android:textColor">?attr/cThoat</item>
+        <item name="android:textSize">15.5sp</item>
+        <item name="android:paddingLeft">6dp</item>
+        <item name="android:paddingRight">6dp</item>
+    </style>
+
+    <!-- Nút chỉ có chữ: Hiện, Quên mật khẩu. -->
+    <style name="NutChu" parent="Nut">
+        <item name="android:background">@drawable/nut_trong</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="NutDau">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/nut_trong</item>
+        <item name="android:scaleType">center</item>
+    </style>
+
+    <style name="NutMuc" parent="Nut">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">58dp</item>
+        <item name="android:paddingLeft">1dp</item>
+        <item name="android:paddingRight">1dp</item>
+        <item name="android:background">?attr/nenMuc</item>
+        <item name="android:textColor">?attr/chuMuc</item>
+        <item name="android:textSize">@dimen/co_muc</item>
+    </style>
+    <style name="NutMuc.A" />
+    <style name="NutMuc.B">
+        <item name="android:textSize">@dimen/co_muc_b</item>
+    </style>
+    <style name="NutMuc.C">
+        <item name="android:textColor">?attr/cChu</item>
+    </style>
+
+    <style name="NutCach" parent="NutMuc">
+        <item name="android:minHeight">50dp</item>
+        <item name="android:background">?attr/nenCach</item>
+        <item name="android:textSize">13.5sp</item>
+        <item name="android:fontFamily">?attr/pVua</item>
+    </style>
+    <style name="NutCach.A" />
+    <style name="NutCach.B">
+        <item name="android:textSize">@dimen/co_cach_b</item>
+    </style>
+    <style name="NutCach.C" />
+
+    <style name="O">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:background">@drawable/o_nhap</item>
+        <item name="android:paddingLeft">14dp</item>
+        <item name="android:paddingRight">14dp</item>
+        <item name="android:inputType">textPassword</item>
+        <item name="android:imeOptions">actionDone|flagNoExtractUi|flagNoFullscreen</item>
+        <item name="android:importantForAutofill">no</item>
+        <item name="android:textColor">?attr/cChu</item>
+        <item name="android:textColorHint">?attr/cChuMo</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <style name="CongTac">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:background">@null</item>
+        <item name="android:switchMinWidth">56dp</item>
+        <item name="android:thumb">?attr/numNho</item>
+        <item name="android:track">?attr/rayNho</item>
+        <item name="android:thumbTextPadding">0dp</item>
+        <item name="android:showText">false</item>
+        <item name="android:saveEnabled">false</item>
+    </style>
+    <style name="CongTacLon" parent="CongTac">
+        <item name="android:switchMinWidth">90dp</item>
+        <item name="android:thumb">?attr/numLon</item>
+        <item name="android:track">?attr/rayLon</item>
+    </style>
+</resources>

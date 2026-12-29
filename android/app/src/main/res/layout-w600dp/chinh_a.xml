@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Khối màu, hai cột: mảng màu đứng yên bên trái, thiết lập cuộn bên phải. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/goc"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/cNen"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="45"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <include layout="@layout/gio_a" />
+    </ScrollView>
+
+    <FrameLayout
+        android:id="@+id/cot_phai"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="55">
+
+        <ScrollView
+            android:id="@+id/cuon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp"
+            android:scrollbars="none">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.thoigianbieu.kiemsoat.CotRong
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:maxWidth="600dp"
+                    android:orientation="vertical"
+                    android:paddingLeft="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingRight="12dp">
+
+                    <include layout="@layout/thong_bao" />
+
+                    <include layout="@layout/nhip_a" />
+
+                    <include layout="@layout/thoat_a" />
+
+                    <include layout="@layout/tat_man" />
+
+                    <include layout="@layout/khac_a" />
+
+                    <include layout="@layout/giao_dien" />
+                </com.thoigianbieu.kiemsoat.CotRong>
+            </FrameLayout>
+        </ScrollView>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hai cột mà mỗi cột đã rộng như một điện thoại thường. -->
+<resources>
+    <dimen name="co_muc">16.5sp</dimen>
+    <dimen name="co_muc_b">19sp</dimen>
+</resources>

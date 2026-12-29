@@ -46,6 +46,10 @@
     <string name="nhom_thoat">Thoát khẩn cấp</string>
     <string name="nhom_tat_man">Khi tắt màn hình</string>
     <string name="nhom_khac">Khác</string>
+    <string name="nhom_giao_dien">Giao diện</string>
+    <string name="gd_khoi_mau">Khối màu</string>
+    <string name="gd_mat_dong_ho">Mặt đồng hồ</string>
+    <string name="gd_muc_nuoc">Mực nước</string>
     <string name="muc_dong_1">%1$d phút</string>
     <string name="muc_dong_2">nghỉ %1$d</string>
     <string name="muc_doc">Dùng %1$d phút, nghỉ %2$d phút</string>
@@ -56,6 +60,8 @@
     <string name="so_luot">%1$d lượt</string>
     <string name="khong_canh_bao">Không</string>
     <string name="canh_bao_truoc">Cảnh báo trước</string>
+    <string name="dem_nguoc_cuoi">Đếm ngược</string>
+    <string name="so_giay">%1$d giây</string>
     <string name="luot_moi_ngay">Lượt mỗi ngày</string>
     <string name="mat_khau">Mật khẩu</string>
     <string name="mat_khau_chua">Chưa đặt</string>

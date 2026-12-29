@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="?attr/kThe">
+
+    <TextView
+        style="?attr/kNhom"
+        android:text="@string/nhom_tat_man" />
+
+    <include
+        android:id="@+id/ts_reset"
+        layout="?attr/hangThuong" />
+
+    <View style="?attr/kVach" />
+
+    <TextView
+        style="?attr/kNhan"
+        android:layout_width="match_parent"
+        android:layout_marginTop="7dp"
+        android:layout_marginBottom="6dp"
+        android:layout_weight="0"
+        android:paddingLeft="?attr/kc"
+        android:text="@string/tat_ngan_hon" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/nenNhomCach"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/cach_0"
+            style="?attr/kNutCach"
+            android:text="@string/cach_khong_bot" />
+
+        <Button
+            android:id="@+id/cach_1"
+            style="?attr/kNutCach"
+            android:layout_marginStart="?attr/kc"
+            android:text="@string/cach_them_dung" />
+
+        <Button
+            android:id="@+id/cach_2"
+            style="?attr/kNutCach"
+            android:layout_marginStart="?attr/kc"
+            android:text="@string/cach_bot_nghi" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/cach_noi"
+        style="@style/Phu"
+        android:paddingLeft="?attr/kc"
+        android:layout_marginTop="7dp"
+        android:layout_marginBottom="4dp" />
+</LinearLayout>

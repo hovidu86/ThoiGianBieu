@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Điện thoại thường. -->
+<resources>
+    <dimen name="co_muc">16.5sp</dimen>
+    <dimen name="co_muc_b">19sp</dimen>
+    <dimen name="co_cach_b">17sp</dimen>
+    <dimen name="le_man">12dp</dimen>
+    <dimen name="hinh_a">108dp</dimen>
+    <dimen name="so_a">112dp</dimen>
+    <dimen name="cao_b">252dp</dimen>
+    <dimen name="so_b">150dp</dimen>
+    <dimen name="bo_b">62dp</dimen>
+    <dimen name="vach_b">13dp</dimen>
+    <dimen name="cao_c">286dp</dimen>
+    <dimen name="so_c">116dp</dimen>
+    <dimen name="co_dong_c">18.5sp</dimen>
+    <dimen name="so_nghi_b">172dp</dimen>
+    <dimen name="so_nghi_c">148dp</dimen>
+    <dimen name="so_dem">104dp</dimen>
+    <dimen name="rong_so_dem">126dp</dimen>
+    <dimen name="hinh_dem">122dp</dimen>
+    <dimen name="co_so_o">31dp</dimen>
+    <dimen name="co_nghi_luc">19sp</dimen>
+</resources>

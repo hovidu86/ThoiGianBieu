@@ -1,6 +1,6 @@
 {
-    "versionCode":  22,
-    "versionName":  "4.0",
+    "versionCode":  23,
+    "versionName":  "5.0",
     "apk":  "https://github.com/hovidu86/ThoiGianBieu/raw/main/android/dist-apk/ThoiGianBieu.apk",
-    "ghiChu":  "App giờ chỉ còn dùng ngắt quãng, trong một giao diện. Cảnh báo, đếm ngược và màn nghỉ đều có nút thoát khẩn cấp, bấm vào phải gõ mật khẩu. Đã bỏ khoá đêm và giấc ngủ; dữ liệu giấc ngủ trên máy sẽ bị xoá khi cập nhật."
+    "ghiChu":  "Ba giao diện mới để chọn ở cuối phần thiết lập: Khối màu, Mặt đồng hồ, Mực nước. Chỉnh được đếm ngược trước khi nghỉ từ 10 tới 30 giây. Cảnh báo và đếm ngược kéo đi chỗ khác được. Hiển thị vừa nhiều cỡ màn hình, từ màn ngoài máy gập tới máy tính bảng."
 }

@@ -7,6 +7,7 @@ import android.app.Dialog;
 import android.app.admin.DevicePolicyManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -17,7 +18,7 @@ import android.provider.Settings;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.RelativeSizeSpan;
-import android.text.style.StyleSpan;
+import android.text.style.TypefaceSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,7 +27,9 @@ import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -47,6 +50,11 @@ public class ChinhActivity extends Activity {
     private static final int[][] MUC = {{15, 5}, {25, 5}, {45, 10}, {60, 15}};
     private static final int[] ID_MUC = {R.id.muc_1, R.id.muc_2, R.id.muc_3, R.id.muc_4};
     private static final int[] ID_CACH = {R.id.cach_0, R.id.cach_1, R.id.cach_2};
+    private static final int[] ID_GIAO_DIEN = {R.id.gd_0, R.id.gd_1, R.id.gd_2};
+    private static final int[] BIEU_TUONG =
+            {R.drawable.tt_thuong, R.drawable.tt_sap, R.drawable.tt_nghi, R.drawable.tt_tat};
+    /** Vừa đổi giao diện: màn hình dựng lại thì cuộn tới cuối, chỗ người dùng vừa bấm. */
+    private static boolean vuaDoiGiaoDien;
 
     private final Handler tay = new Handler(Looper.getMainLooper());
     private final Runnable apDungSau = () -> apDung(true);
@@ -67,11 +75,15 @@ public class ChinhActivity extends Activity {
     private boolean dangVe;
     private Dialog hopDangMo;
 
-    private VongDem vong;
+    private int kieu;
+    private SoLon soGio;
+    private View khungThe;
+    /** Khối màu đang tô màu của lúc tắt hay lúc chạy. null = chưa tô. */
+    private Boolean khoiDangTat;
     private Switch ctBat, ctGoi, ctNhac;
-    private TextView dongChinh, tkDung, tkNghi, tkLuot, cachNoi, ghiChuKhung, mkGhiChu;
+    private TextView dongChinh, nhanGio, tkDung, tkNghi, tkLuot, cachNoi, ghiChuKhung, mkGhiChu;
     private Button nutTuGio, nutDenGio, nutMatKhau;
-    private TangGiam tgDung, tgNghi, tgCanhBao, tgLuot, tgReset;
+    private TangGiam tgDung, tgNghi, tgCanhBao, tgDem, tgLuot, tgReset;
 
     private final Runnable nhipVe = new Runnable() {
         @Override
@@ -85,20 +97,26 @@ public class ChinhActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle luu) {
+        ch = new CauHinh(this);
+        kieu = ch.giaoDien();
+        setTheme(KieuGiaoDien.THEME[kieu]);
         super.onCreate(luu);
         DonBanCu.chay(this);
-        ch = new CauHinh(this);
         nq = new NgatQuang(ch);
         mk = new MatKhau(this);
         docLai();
 
-        setContentView(R.layout.man_chinh);
-        View cuon = findViewById(R.id.cuon);
-        // Chừa chỗ thanh trạng thái ở khung ngoài chứ không ở vùng cuộn, không
-        // thì nội dung cuộn lên chạy chồng dưới đồng hồ.
-        View goc = findViewById(R.id.goc);
-        GiaoDien.chuaChoThanhHeThong(goc, goc, cuon);
+        setContentView(KieuGiaoDien.MAN_CHINH[kieu]);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            getWindow().setNavigationBarContrastEnforced(false);   // bỏ dải xám mờ ở đáy
+        }
+        chuaCho();
         timVaGan();
+        if (vuaDoiGiaoDien) {
+            vuaDoiGiaoDien = false;
+            ScrollView cuon = findViewById(R.id.cuon);
+            cuon.post(() -> cuon.scrollTo(0, cuon.getChildAt(0).getHeight()));
+        }
 
         DichVuKhoa.goi(this, DichVuKhoa.HANH_DONG_CANH_GIU);
         if (CapNhat.toiLucTuKiemTra(this)) tay.postDelayed(() -> kiemTraBanMoi(true), 1500);
@@ -138,10 +156,24 @@ public class ChinhActivity extends Activity {
         }
     }
 
+    /** Chừa chỗ cho thanh hệ thống ở khung ngoài, để nội dung không cuộn chồng dưới đồng hồ. */
+    private void chuaCho() {
+        View goc = findViewById(R.id.goc), cuon = findViewById(R.id.cuon);
+        View phai = findViewById(R.id.cot_phai), khoi = findViewById(R.id.khoi);
+        if (phai == null) {
+            GiaoDien.chuaChoThanhHeThong(goc, new View[]{goc}, new View[]{cuon});
+        } else {
+            // Khối màu hai cột: mảng màu tràn lên tận mép trên.
+            GiaoDien.chuaChoThanhHeThong(goc, new View[]{khoi, phai}, new View[]{khoi, cuon});
+        }
+    }
+
     /* ==================== GẮN NÚT ==================== */
 
     private void timVaGan() {
-        vong = findViewById(R.id.vong);
+        khungThe = findViewById(R.id.goc);
+        soGio = findViewById(R.id.so_gio);
+        nhanGio = findViewById(R.id.nhan_gio);
         ctBat = findViewById(R.id.ct_bat);
         ctGoi = findViewById(R.id.ct_goi);
         ctNhac = findViewById(R.id.ct_nhac);
@@ -173,12 +205,15 @@ public class ChinhActivity extends Activity {
             Button b = findViewById(ID_MUC[i]);
             String d1 = getString(R.string.muc_dong_1, dung), d2 = getString(R.string.muc_dong_2, nghi);
             SpannableString s = new SpannableString(d1 + "\n" + d2);
-            s.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), 0, d1.length(),
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             s.setSpan(new RelativeSizeSpan(0.86f), d1.length(), s.length(),
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                s.setSpan(new TypefaceSpan(KieuGiaoDien.phong(this, R.attr.pVua)), d1.length(), s.length(),
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
             b.setText(s);
             b.setContentDescription(getString(R.string.muc_doc, dung, nghi));
+            if (kieu == KieuGiaoDien.MUC_NUOC) b.setBackground(new NutNuoc(this, dung / 66f));
             b.setOnClickListener(v -> {
                 nhap.phutDung = dung;
                 nhap.phutNghi = nghi;
@@ -194,6 +229,15 @@ public class ChinhActivity extends Activity {
             });
         }
 
+        for (int i = 0; i < ID_GIAO_DIEN.length; i++) {
+            final int k = i;
+            findViewById(ID_GIAO_DIEN[i]).setOnClickListener(v -> doiGiaoDien(k));
+        }
+        // Khối màu: bấm chỗ nào trong ô cũng gạt được công tắc.
+        View oGoi = findViewById(R.id.o_goi), oNhac = findViewById(R.id.o_nhac);
+        if (oGoi != null) oGoi.setOnClickListener(v -> ctGoi.toggle());
+        if (oNhac != null) oNhac.setOnClickListener(v -> ctNhac.toggle());
+
         tgDung = new TangGiam(findViewById(R.id.ts_dung), getString(R.string.dung), tang -> {
             nhap.phutDung = ThietLap.nacPhutDung(nhap.phutDung, tang);
             daChinh();
@@ -204,6 +248,10 @@ public class ChinhActivity extends Activity {
         });
         tgCanhBao = new TangGiam(findViewById(R.id.ts_canh_bao), getString(R.string.canh_bao_truoc), tang -> {
             canhBaoMuon = nhap.canhBao + (tang ? 1 : -1);
+            daChinh();
+        });
+        tgDem = new TangGiam(findViewById(R.id.ts_dem), getString(R.string.dem_nguoc_cuoi), tang -> {
+            nhap.giayDem += tang ? ThietLap.DEM_BUOC : -ThietLap.DEM_BUOC;
             daChinh();
         });
         tgLuot = new TangGiam(findViewById(R.id.ts_luot), getString(R.string.luot_moi_ngay), tang -> {
@@ -299,6 +347,18 @@ public class ChinhActivity extends Activity {
         else luu(moi);
     }
 
+    private void doiGiaoDien(int moi) {
+        if (moi == kieu) return;
+        // Dựng lại màn hình là bỏ thay đổi chưa áp dụng, nên áp dụng trước đã.
+        tay.removeCallbacks(apDungSau);
+        apDung(true);
+        if (hopDangMo != null && hopDangMo.isShowing()) return;
+        ch.datGiaoDien(moi);
+        NhatKy.ghi(this, "doi-giao-dien", String.valueOf(moi));
+        vuaDoiGiaoDien = true;
+        recreate();
+    }
+
     /** Hỏi mật khẩu trước khi nới lỏng. Không gõ được thì mọi số trở về như cũ. */
     private void hoiMatKhau(String phu, String nut, Runnable khiDung) {
         View v = LayoutInflater.from(this).inflate(R.layout.hop_mat_khau, null);
@@ -357,6 +417,10 @@ public class ChinhActivity extends Activity {
                     nhap.phutDung == MUC[i][0] && nhap.phutNghi == MUC[i][1]);
         }
         for (int i = 0; i < ID_CACH.length; i++) findViewById(ID_CACH[i]).setSelected(nhap.cheDo == i);
+        for (int i = 0; i < ID_GIAO_DIEN.length; i++) findViewById(ID_GIAO_DIEN[i]).setSelected(kieu == i);
+        View oGoi = findViewById(R.id.o_goi), oNhac = findViewById(R.id.o_nhac);
+        if (oGoi != null) oGoi.setActivated(nhap.khongKhoaKhiGoi);
+        if (oNhac != null) oNhac.setActivated(nhap.dungNhac);
 
         String dung = getString(R.string.so_phut, nhap.phutDung);
         tgDung.hien(String.valueOf(nhap.phutDung), dung,
@@ -367,6 +431,8 @@ public class ChinhActivity extends Activity {
                 : getString(R.string.so_phut, nhap.canhBao);
         tgCanhBao.hien(cb, cb, nhap.canhBao > 0,
                 nhap.canhBao < Math.min(ThietLap.CANH_BAO_TOI_DA, nhap.phutDung - 1));
+        String dem = getString(R.string.so_giay, nhap.giayDem);
+        tgDem.hien(dem, dem, nhap.giayDem > ThietLap.DEM_IT_NHAT, nhap.giayDem < ThietLap.DEM_TOI_DA);
         String luot = getString(R.string.so_luot, nhap.luotThoat);
         tgLuot.hien(luot, luot, nhap.luotThoat > 0, nhap.luotThoat < ThietLap.LUOT_TOI_DA);
         String reset = getString(R.string.so_phut, nhap.phutReset);
@@ -388,9 +454,10 @@ public class ChinhActivity extends Activity {
         long bayGio = System.currentTimeMillis();
         String so, nhan, dong;
         float phan = 0;
-        int mau = getColor(R.color.xanh);
+        int tt = HienGio.THUONG;
 
         if (!ch.ngatQuangBat()) {
+            tt = HienGio.TAT;
             so = getString(R.string.phut_ngan, nhap.phutDung);
             nhan = getString(R.string.moi_dot);
             dong = getString(R.string.bat_de_bat_dau);
@@ -400,8 +467,9 @@ public class ChinhActivity extends Activity {
             nhan = getString(R.string.con_phai_nghi);
             dong = getString(R.string.dung_lai_luc, CauHinh.gioPhut(bayGio + con));
             phan = con / (float) Math.max(1, Math.max(con, ch.nqDoDaiNghi()));
-            mau = getColor(R.color.xanh_la);
+            tt = HienGio.NGHI;
         } else if (!nq.dangApDung(bayGio)) {
+            tt = HienGio.TAT;
             so = "—";
             nhan = getString(R.string.khong_dem);
             dong = getString(R.string.bat_dau_luc, ch.nqTuGio());
@@ -413,14 +481,39 @@ public class ChinhActivity extends Activity {
             dong = sap ? getString(R.string.sap_nghi)
                     : getString(R.string.nghi_luc, CauHinh.gioPhut(bayGio + con));
             phan = con / (ch.nqPhutDung() * 60_000f);
-            if (sap) mau = getColor(R.color.vang);
+            if (sap) tt = HienGio.SAP;
         }
-        vong.dat(phan, mau, so, "", nhan);
+        veGio(tt, phan, so, nhan);
         dat(dongChinh, dong);
         dat(tkDung, CauHinh.doDai(nq.tongHomNay(bayGio)));
         dat(tkNghi, String.valueOf(ch.nqSoDotHomNay()));
         dat(tkLuot, String.valueOf(nq.luotKhanCapConLai()));
         veMatKhau();
+    }
+
+    private void veGio(int tt, float phan, String so, String nhan) {
+        soGio.dat(so);
+        soGio.setContentDescription(nhan + " " + so);
+        dat(nhanGio, nhan);
+        LopPhu.datGio(khungThe, tt, phan);
+        dongChinh.setTextColor(KieuGiaoDien.mau(this, tt == HienGio.SAP ? R.attr.cSap : R.attr.cTrenKhoi));
+        ImageView hinh = findViewById(R.id.bieu_tuong);
+        if (hinh != null) hinh.setImageResource(BIEU_TUONG[tt]);
+        if (kieu == KieuGiaoDien.KHOI_MAU) veKhoiMau(tt == HienGio.TAT);
+    }
+
+    /** Khối màu: tắt thì cả mảng trên cùng nhạt đi. */
+    private void veKhoiMau(boolean tat) {
+        if (khoiDangTat != null && khoiDangTat == tat) return;
+        khoiDangTat = tat;
+        int nen = KieuGiaoDien.mau(this, tat ? R.attr.cKhoiTat : R.attr.cKhoi);
+        int o = KieuGiaoDien.mau(this, tat ? R.attr.cKhoiOTat : R.attr.cKhoiO);
+        findViewById(R.id.khoi).setBackgroundTintList(ColorStateList.valueOf(nen));
+        // Một cột thì dải sau thanh trạng thái là nền gốc, phải cùng màu với mảng.
+        if (findViewById(R.id.cot_phai) == null) khungThe.setBackgroundColor(nen);
+        for (int id : new int[]{R.id.o_tk_dung, R.id.o_tk_nghi, R.id.o_tk_luot}) {
+            findViewById(id).setBackgroundTintList(ColorStateList.valueOf(o));
+        }
     }
 
     private static void dat(TextView v, String s) {
