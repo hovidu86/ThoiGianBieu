@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/hop"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:id="@+id/dmk_tieu_de"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/chu"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Phu"
+            android:text="@string/mk_dat_phu"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/dmk_cu"
+            style="@style/O"
+            android:layout_marginTop="10dp"
+            android:hint="@string/mk_cu"
+            android:imeOptions="actionNext|flagNoExtractUi"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/dmk_moi"
+            style="@style/O"
+            android:layout_marginTop="10dp"
+            android:hint="@string/mk_moi"
+            android:imeOptions="actionNext|flagNoExtractUi"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/dmk_lai"
+            style="@style/O"
+            android:layout_marginTop="10dp"
+            android:hint="@string/mk_lai"
+            android:imeOptions="actionDone|flagNoExtractUi"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/dmk_hien"
+                style="@style/NutChu"
+                android:text="@string/mk_hien" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/dmk_quen"
+                style="@style/NutChu"
+                android:text="@string/mk_quen" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/dmk_loi"
+            style="@style/Phu"
+            android:layout_marginBottom="6dp"
+            android:accessibilityLiveRegion="assertive"
+            android:textColor="@color/hong"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/dmk_huy"
+                style="@style/Nut"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/mk_huy"
+                android:background="@drawable/nut_hop" />
+
+            <Button
+                android:id="@+id/dmk_luu"
+                style="@style/NutChinh"
+                android:layout_width="0dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/mk_luu" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

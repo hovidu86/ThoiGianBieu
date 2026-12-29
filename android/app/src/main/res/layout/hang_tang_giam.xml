@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Một hàng: tên, nút trừ, số, nút cộng. Điều khiển bằng TangGiam. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Hang">
+
+    <TextView
+        style="@style/Nhan"
+        android:id="@+id/ten" />
+
+    <ImageButton
+        android:id="@+id/nut_tru"
+        style="@style/NutDau"
+        android:src="@drawable/dau_tru" />
+
+    <TextView
+        android:id="@+id/so"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:minWidth="68dp"
+        android:textColor="@color/chu"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <ImageButton
+        android:id="@+id/nut_cong"
+        style="@style/NutDau"
+        android:layout_marginEnd="-12dp"
+        android:src="@drawable/dau_cong" />
+</LinearLayout>

@@ -1,6 +1,6 @@
 {
-    "versionCode":  21,
-    "versionName":  "3.6",
+    "versionCode":  22,
+    "versionName":  "4.0",
     "apk":  "https://github.com/hovidu86/ThoiGianBieu/raw/main/android/dist-apk/ThoiGianBieu.apk",
-    "ghiChu":  "Thêm lời nhắc buổi sáng (mặc định 08:00, chỉnh trong tab Cài đặt): thông báo ghi giờ lên giường đêm qua, gợi ý theo lần buông máy cuối cùng (quãng không dùng máy dài nhất trong đêm; màn hình sáng mà còn khoá không tính). Có nút \"Đúng, ghi ...\" ghi luôn từ thông báo, hoặc bấm vào để sửa trước khi ghi."
+    "ghiChu":  "App giờ chỉ còn dùng ngắt quãng, trong một giao diện. Cảnh báo, đếm ngược và màn nghỉ đều có nút thoát khẩn cấp, bấm vào phải gõ mật khẩu. Đã bỏ khoá đêm và giấc ngủ; dữ liệu giấc ngủ trên máy sẽ bị xoá khi cập nhật."
 }

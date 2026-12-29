@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/The">
+
+    <TextView
+        style="@style/Nhom"
+        android:text="@string/nhom_khac" />
+
+    <LinearLayout style="@style/Hang">
+
+        <TextView
+            style="@style/Nhan"
+            android:text="@string/ap_dung" />
+
+        <Button
+            android:id="@+id/nut_tu_gio"
+            style="@style/Nut"
+            android:minHeight="48dp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Phu"
+            android:layout_width="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
+            android:text="@string/den" />
+
+        <Button
+            android:id="@+id/nut_den_gio"
+            style="@style/Nut"
+            android:minHeight="48dp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/ghi_chu_khung"
+        style="@style/Phu"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="8dp"
+        android:text="@string/ca_ngay" />
+
+    <View style="@style/Vach" />
+
+    <LinearLayout style="@style/Hang">
+
+        <TextView
+            style="@style/Nhan"
+            android:labelFor="@+id/ct_goi"
+            android:text="@string/khong_khoa_khi_goi" />
+
+        <Switch
+            android:id="@id/ct_goi"
+            style="@style/CongTac" />
+    </LinearLayout>
+
+    <View style="@style/Vach" />
+
+    <LinearLayout style="@style/Hang">
+
+        <TextView
+            style="@style/Nhan"
+            android:labelFor="@+id/ct_nhac"
+            android:text="@string/dung_nhac" />
+
+        <Switch
+            android:id="@id/ct_nhac"
+            style="@style/CongTac" />
+    </LinearLayout>
+</LinearLayout>

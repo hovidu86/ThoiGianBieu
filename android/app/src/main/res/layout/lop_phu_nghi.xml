@@ -1,63 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Bản cho màn thấp (điện thoại xoay ngang): đồng hồ bên trái, chữ bên phải. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/nen"
     android:gravity="center"
-    android:orientation="vertical"
-    android:padding="28dp">
+    android:orientation="horizontal"
+    android:padding="20dp">
 
-    <TextView
+    <com.thoigianbieu.kiemsoat.VongDem
+        android:id="@+id/nghi_vong"
+        android:layout_width="230dp"
+        android:layout_height="230dp" />
+
+    <ScrollView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:letterSpacing="0.08"
-        android:text="@string/nghi_bat_buoc"
-        android:textColor="@color/xanh"
-        android:textSize="13sp"
-        android:textStyle="bold" />
+        android:layout_marginStart="32dp"
+        android:scrollbars="none">
 
-    <TextView
-        android:id="@+id/dem_nghi"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:letterSpacing="-0.04"
-        android:text="--:--"
-        android:textColor="@color/chu"
-        android:textSize="76sp"
-        android:textStyle="bold" />
+        <LinearLayout
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/loi_nhac"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:gravity="center"
-        android:lineSpacingExtra="4dp"
-        android:textColor="@color/chu_mo"
-        android:textSize="14sp" />
+            <TextView
+                android:id="@+id/nghi_nhac"
+                style="@style/Phu"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/chu"
+                android:textSize="16sp" />
 
-    <TextView
-        android:id="@+id/thong_ke_nghi"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="26dp"
-        android:background="@drawable/the"
-        android:gravity="center"
-        android:paddingLeft="16dp"
-        android:paddingTop="14dp"
-        android:paddingRight="16dp"
-        android:paddingBottom="14dp"
-        android:textColor="@color/chu_rat_mo"
-        android:textSize="13sp" />
-
-    <Button
-        android:id="@+id/nut_khan_cap"
-        style="@style/NutPhu"
-        android:layout_width="wrap_content"
-        android:layout_marginTop="26dp"
-        android:paddingLeft="20dp"
-        android:paddingRight="20dp"
-        android:textSize="13sp"
-        android:visibility="gone" />
+            <Button
+                android:id="@+id/nut_thoat"
+                style="@style/NutThoat"
+                android:layout_marginTop="20dp"
+                android:minWidth="220dp"
+                android:minHeight="54dp"
+                android:text="@string/thoat_khan_cap" />
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>

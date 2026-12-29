@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ô số lớn với nút trừ và cộng hai bên. Điều khiển bằng TangGiam. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:background="@drawable/o_so"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingLeft="8dp"
+    android:paddingTop="9dp"
+    android:paddingRight="8dp"
+    android:paddingBottom="9dp">
+
+    <TextView
+        style="@style/Phu"
+        android:layout_width="wrap_content"
+        android:id="@+id/ten" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/nut_tru"
+            style="@style/NutDau"
+            android:background="@drawable/nut_phu"
+            android:src="@drawable/dau_tru" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/so"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="@color/chu"
+                android:textSize="28dp"
+                android:textStyle="bold" />
+
+            <TextView
+                style="@style/Phu"
+                android:layout_width="wrap_content"
+                android:text="@string/phut" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/nut_cong"
+            style="@style/NutDau"
+            android:background="@drawable/nut_phu"
+            android:src="@drawable/dau_cong" />
+    </LinearLayout>
+</LinearLayout>

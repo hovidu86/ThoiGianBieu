@@ -4,35 +4,18 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-/**
- * Khởi động lại máy hoặc cập nhật app xong thì dựng lại lịch.
- * Khởi động lại giữa khoảng khoá không thoát được: dịch vụ chạy lại và khoá tiếp.
- */
+/** Khởi động lại máy hoặc cập nhật app xong thì dựng lại dịch vụ và báo thức. */
 public class KhoiDongReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context ctx, Intent intent) {
         NhatKy.ghi(ctx, "khoi-dong-lai", String.valueOf(intent.getAction()));
-
-        // Lời nhắc giờ ngủ phải dựng lại kể cả khi chưa dùng tính năng khoá máy.
-        try {
-            NhacNgu.datLai(ctx);
-        } catch (Exception e) {
-            NhatKy.ghi(ctx, "loi-nhac", String.valueOf(e.getMessage()));
-        }
+        DonBanCu.chay(ctx);
 
         CauHinh ch = new CauHinh(ctx);
-        if (!ch.daDatMa()) return;
-
-        // Đang trong khoảng khoá mà máy vừa bật lại thì khoá lại sau 1 phút.
-        long bayGio = System.currentTimeMillis();
-        if (ch.trongKhoangKhoa(bayGio)) {
-            ch.datMocKhoa(bayGio + 60_000L);
-        }
-        LenLich.datLai(ctx);
-
-        Intent i = new Intent(ctx, DichVuKhoa.class);
-        i.setAction(DichVuKhoa.HANH_DONG_CANH_GIU);
-        ctx.startForegroundService(i);
+        if (!ch.ngatQuangBat()) return;
+        // Đặt báo thức trước: dựng dịch vụ có hỏng thì nhịp hồi phục vẫn còn.
+        LenLich.datNen(ctx, ch);
+        DichVuKhoa.goi(ctx, DichVuKhoa.HANH_DONG_CANH_GIU);
     }
 }

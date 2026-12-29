@@ -1,287 +1,160 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ten_app">Kiểm soát máy</string>
-    <string name="phu_de">Thời gian biểu · module Android</string>
+    <string name="ten_app">Dùng ngắt quãng</string>
 
-    <!-- Nhãn trong màn hình cài đặt -->
-    <string name="nhan_gio_khoa">Giờ khoá lần đầu (HH:mm)</string>
-    <string name="nhan_gio_ket_thuc">Giờ kết thúc — sau mốc này thôi khoá (HH:mm)</string>
-    <string name="nhan_lap_lai">Mở khoá xong thì bao lâu khoá lại (phút)</string>
-    <string name="nhan_canh_bao">Cảnh báo trước bao nhiêu phút — cách nhau dấu phẩy</string>
-    <string name="nhan_khoang_cach">Khoảng cách giữa hai lần nhập mã (giây)</string>
-    <string name="nhan_ma">Mã mở khoá — tối thiểu 10 ký tự, nhập hai lần</string>
-    <string name="goi_y_ma">Để trống hai ô này nếu không muốn đổi mã.</string>
-    <string name="nhan_quyen">Ba quyền dưới đây đều bắt buộc</string>
-    <string name="nhan_tinh_trang">Tình trạng</string>
+    <!-- Thẻ chính -->
+    <string name="bat_app">Bật dùng ngắt quãng</string>
+    <string name="thong_tin">Quyền, nhật ký và phiên bản</string>
+    <string name="con_duoc_dung">Còn được dùng</string>
+    <string name="con_duoc_dung_nho">còn được dùng</string>
+    <string name="moi_dot">mỗi đợt</string>
+    <string name="con_phai_nghi">còn phải nghỉ</string>
+    <string name="khong_dem">chưa tới giờ</string>
+    <string name="phut_ngan">%1$d′</string>
+    <string name="bat_de_bat_dau">Bật để bắt đầu</string>
+    <string name="nghi_luc">Nghỉ lúc khoảng %1$s</string>
+    <string name="sap_nghi">Sắp phải nghỉ</string>
+    <string name="dung_lai_luc">Dùng lại lúc %1$s</string>
+    <string name="bat_dau_luc">Bắt đầu lại lúc %1$s</string>
+    <string name="tk_da_dung">dùng hôm nay</string>
+    <string name="tk_dot_nghi">đợt nghỉ</string>
+    <string name="tk_luot_con">lượt thoát còn</string>
 
-    <string name="nut_luu">Lưu cài đặt</string>
-    <string name="nut_quyen_quan_tri">1. Quyền quản trị thiết bị</string>
-    <string name="nut_quyen_lop_phu">2. Hiển thị trên ứng dụng khác</string>
-    <string name="nut_quyen_pin">3. Bỏ tối ưu hoá pin</string>
-    <string name="nut_khoa_thu">Khoá thử ngay bây giờ</string>
-    <string name="nut_nhat_ky">Xem nhật ký</string>
+    <!-- Bước chuẩn bị -->
+    <string name="buoc_con">Còn %1$d bước để bắt đầu</string>
+    <string name="buoc_nen">Nên bật thêm để chạy ổn định</string>
+    <string name="buoc_lop_phu">Hiện trên ứng dụng khác</string>
+    <string name="buoc_lop_phu_phu">Để hiện cảnh báo và màn nghỉ</string>
+    <string name="buoc_mat_khau">Đặt mật khẩu</string>
+    <string name="buoc_mat_khau_phu">Để thoát khẩn cấp</string>
+    <string name="buoc_tat_man">Tắt màn hình khi nghỉ</string>
+    <string name="buoc_tat_man_phu">Quyền quản trị thiết bị, nên có</string>
+    <string name="buoc_thong_bao">Thông báo</string>
+    <string name="buoc_thong_bao_phu">Báo khi nghỉ xong, nên có</string>
+    <string name="buoc_pin">Không giới hạn pin</string>
+    <string name="buoc_pin_phu">Để máy không tự tắt app, nên có</string>
+    <string name="nut_bat">Bật</string>
+    <string name="nut_dat">Đặt</string>
+    <string name="nut_doi">Đổi</string>
+    <string name="nut_bo_qua">Bỏ qua</string>
+    <string name="can_buoc">Làm xong các bước ở trên rồi mới bật được</string>
+    <string name="mat_quyen_dai">Chưa hiện được cảnh báo và màn nghỉ</string>
+    <string name="cap_quyen">Cấp quyền</string>
 
-    <!-- Thông báo và cảnh báo -->
-    <string name="kenh_nen">Chạy nền</string>
-    <string name="kenh_canh_bao">Cảnh báo sắp khoá</string>
-    <string name="khoa_luc">Lần khoá kế tiếp: %1$s</string>
-    <string name="chua_dat_ma">Chưa đặt mã mở khoá — app chưa khoá gì cả.</string>
-    <string name="sap_khoa">Khoá máy sau %1$d phút</string>
-    <string name="canh_bao_mot_phut">Còn 1 phút. Lưu lại việc đang làm ngay bây giờ.</string>
-    <string name="canh_bao_nhieu_phut">Còn %1$d phút nữa màn hình sẽ tắt. Mở lại phải nhập mã hai lần, cách nhau %2$d giây.</string>
+    <!-- Thiết lập -->
+    <string name="nhom_nhip">Nhịp dùng</string>
+    <string name="nhom_thoat">Thoát khẩn cấp</string>
+    <string name="nhom_tat_man">Khi tắt màn hình</string>
+    <string name="nhom_khac">Khác</string>
+    <string name="muc_dong_1">%1$d phút</string>
+    <string name="muc_dong_2">nghỉ %1$d</string>
+    <string name="muc_doc">Dùng %1$d phút, nghỉ %2$d phút</string>
+    <string name="dung">Dùng</string>
+    <string name="nghi">Nghỉ</string>
+    <string name="phut">phút</string>
+    <string name="so_phut">%1$d phút</string>
+    <string name="so_luot">%1$d lượt</string>
+    <string name="khong_canh_bao">Không</string>
+    <string name="canh_bao_truoc">Cảnh báo trước</string>
+    <string name="luot_moi_ngay">Lượt mỗi ngày</string>
+    <string name="mat_khau">Mật khẩu</string>
+    <string name="mat_khau_chua">Chưa đặt</string>
+    <string name="mat_khau_cu">Đang dùng mật khẩu bạn đã đặt trước đây</string>
+    <string name="mat_khau_cho">Đặt lại được lúc %1$s</string>
+    <string name="mat_khau_dat_lai">Đã đặt lại được</string>
+    <string name="dem_lai_sau">Đếm lại từ đầu sau</string>
+    <string name="tat_ngan_hon">Tắt ngắn hơn thì</string>
+    <string name="cach_khong_bot">Không bớt</string>
+    <string name="cach_them_dung">Thêm giờ dùng</string>
+    <string name="cach_bot_nghi">Bớt giờ nghỉ</string>
+    <string name="cach_khong_bot_noi">Thời gian đã dùng giữ nguyên.</string>
+    <string name="cach_them_dung_noi">Tắt từ 1 phút trở lên, mỗi phút được thêm %1$s phút dùng.</string>
+    <string name="cach_bot_nghi_noi">Lần tắt dài nhất được trừ vào lần nghỉ kế tiếp.</string>
+    <string name="ap_dung">Áp dụng</string>
+    <string name="den">đến</string>
+    <string name="tu_gio">Từ giờ</string>
+    <string name="den_gio">Đến giờ</string>
+    <string name="ca_ngay">Đang áp dụng cả ngày, vì hai giờ giống nhau</string>
+    <string name="khong_khoa_khi_goi">Không khoá khi đang gọi</string>
+    <string name="dung_nhac">Dừng nhạc, video khi nghỉ</string>
+    <string name="giam">Giảm %1$s</string>
+    <string name="tang">Tăng %1$s</string>
 
-    <!-- Lớp phủ khoá -->
-    <string name="tieu_de_khoa">MÁY ĐÃ KHOÁ THEO THỜI GIAN BIỂU</string>
-    <string name="huong_dan_mo_khoa">Nhập mã mở khoá, đợi %1$d giây, rồi nhập lại đúng mã đó lần nữa. Nhập sai bất kỳ lần nào là phải làm lại từ đầu.</string>
-    <string name="buoc_1">Bước 1 — nhập mã mở khoá</string>
-    <string name="buoc_2">Bước 2 — nhập lại đúng mã đó</string>
-    <string name="xac_nhan_lan_1">Xác nhận lần 1</string>
-    <string name="mo_khoa">Mở khoá</string>
-    <string name="cho_sau_lan_1">Chờ sau khi nhập đúng lần 1.</string>
-    <string name="cho_them_giay">Chờ thêm %1$d giây nữa mới được nhập lần 2…</string>
-    <string name="duoc_roi">Được rồi. Nhập lại mã lần 2.</string>
-    <string name="sai_ma">Sai mã. Nhập lại.</string>
-    <string name="sai_ma_lan_2">Sai mã ở lần 2. Làm lại từ đầu, kể cả thời gian chờ.</string>
+    <!-- Mật khẩu -->
+    <string name="mk_hien">Hiện</string>
+    <string name="mk_an">Ẩn</string>
+    <string name="mk_huy">Quay lại</string>
+    <string name="mk_trong">Hãy nhập mật khẩu.</string>
+    <string name="mk_sai">Sai mật khẩu, không mất lượt.</string>
+    <string name="mk_cho">Sai quá nhiều lần. Thử lại sau %1$d giây.</string>
+    <string name="noi_long">Cần mật khẩu</string>
+    <string name="noi_long_phu">Thay đổi này nới lỏng giờ nghỉ.</string>
+    <string name="tat_app_phu">Để tắt dùng ngắt quãng.</string>
+    <string name="nut_ap_dung">Áp dụng</string>
+    <string name="nut_tat">Tắt</string>
+    <string name="mk_dat_tieu_de">Đặt mật khẩu</string>
+    <string name="mk_doi_tieu_de">Đổi mật khẩu</string>
+    <string name="mk_dat_phu">Dùng để thoát khẩn cấp và để nới lỏng thiết lập.</string>
+    <string name="mk_cu">Mật khẩu hiện tại</string>
+    <string name="mk_moi">Mật khẩu mới, ít nhất 10 ký tự</string>
+    <string name="mk_lai">Nhập lại mật khẩu mới</string>
+    <string name="mk_ngan">Mật khẩu phải có ít nhất 10 ký tự.</string>
+    <string name="mk_khong_khop">Hai lần nhập không giống nhau.</string>
+    <string name="mk_cu_sai">Mật khẩu hiện tại chưa đúng.</string>
+    <string name="mk_da_luu">Đã lưu mật khẩu mới</string>
+    <string name="mk_luu">Lưu</string>
+    <string name="mk_quen">Quên mật khẩu</string>
+    <string name="mk_quen_noi">Sau 15 phút bạn sẽ đặt được mật khẩu mới mà không cần mật khẩu cũ. Trong lúc chờ, app vẫn chạy như thường.</string>
+    <string name="mk_quen_bat_dau">Chờ 15 phút</string>
+    <string name="mk_huy_dat_lai">Huỷ đặt lại</string>
 
-    <!-- Lỗi khi lưu -->
-    <string name="chua_luu_duoc">Chưa lưu được</string>
-    <string name="loi_gio_khoa">Giờ khoá phải đúng dạng HH:mm, ví dụ 22:45.</string>
-    <string name="loi_gio_ket_thuc">Giờ kết thúc phải đúng dạng HH:mm, ví dụ 05:30.</string>
-    <string name="loi_lap_lai">Số phút lặp lại phải là số nguyên từ 1 trở lên.</string>
-    <string name="loi_khoang_cach">Khoảng cách hai lần nhập phải là số giây từ 1 trở lên.</string>
-    <string name="loi_canh_bao">Mốc cảnh báo phải là các số cách nhau bởi dấu phẩy, ví dụ 15,5,1.</string>
-    <string name="loi_ma_ngan">Mã phải dài tối thiểu %1$d ký tự.</string>
-    <string name="loi_ma_khong_khop">Hai ô mã không khớp nhau.</string>
-    <string name="da_luu">Đã lưu. Lần khoá kế tiếp: %1$s</string>
-
-    <!-- Quyền -->
-    <string name="quyen_da_co">Quyền này đã có rồi.</string>
-    <string name="thieu_quyen">Còn thiếu quyền. Bật đủ cả ba quyền ở trên đã.</string>
-    <string name="giai_thich_quan_tri">Chỉ dùng đúng một việc: tắt màn hình khi tới giờ đã hẹn trong thời gian biểu. Không xoá dữ liệu, không đổi mật khẩu máy.</string>
-    <string name="canh_bao_go_quyen">Gỡ quyền này thì Kiểm soát máy không tắt được màn hình nữa. Lần gỡ này sẽ bị ghi vào nhật ký.</string>
-    <string name="tt_quan_tri">Quyền quản trị thiết bị</string>
-    <string name="tt_lop_phu">Quyền hiển thị trên ứng dụng khác</string>
-    <string name="tt_pin">Đã bỏ tối ưu hoá pin</string>
-    <string name="tt_ma">Đã đặt mã mở khoá</string>
-
-    <string name="nhat_ky">Nhật ký</string>
-    <string name="nhat_ky_trong">Chưa có gì được ghi.</string>
-
-    <!-- ============ DÙNG NGẮT QUÃNG ============ -->
-
-    <string name="nq_tieu_de">Dùng ngắt quãng</string>
-    <string name="nq_giai_thich">Chỉ tính thời gian màn hình đang bật và máy đã mở khoá — tắt màn hình nghe nhạc thì không tính. Dùng đủ hạn mức thì bắt buộc nghỉ. Nghỉ đủ lâu giữa hai lần mở màn hình thì bộ đếm về 0.</string>
-    <string name="nq_bat">Bật dùng ngắt quãng</string>
-    <string name="ngat_quang_dang_bat">ngắt quãng %1$d/%2$d phút</string>
-
-    <string name="nhan_nq_phut_dung">Được dùng liên tục bao lâu mỗi đợt (phút)</string>
-    <string name="nhan_nq_phut_nghi">Nghỉ bắt buộc bao lâu (phút)</string>
-    <string name="nhan_nq_phut_reset">Nghỉ bao lâu thì bộ đếm về 0 (phút)</string>
-    <string name="nhan_nq_canh_bao">Cảnh báo trước khi hết đợt (phút)</string>
-    <string name="nhan_nq_khung_gio">Khung giờ áp dụng — để hai ô giống nhau nghĩa là cả ngày</string>
-    <string name="nhan_nq_tu_gio">Từ giờ (HH:mm)</string>
-    <string name="nhan_nq_den_gio">Đến giờ (HH:mm)</string>
-    <string name="nhan_nq_khan_cap">Số lần được thoát khẩn cấp mỗi ngày (0 = không cho)</string>
-    <string name="nq_khong_khoa_khi_goi">Không tắt màn hình khi đang gọi điện</string>
-    <string name="nhan_nq_che_do">Khi tắt màn hình chưa đủ %1$d phút:</string>
-    <string name="nq_che_do_cu">Không tính gì, chỉ về 0 khi nghỉ đủ (như cũ)</string>
-    <string name="nq_che_do_hoi_dan">Hồi dần: mỗi phút tắt màn hình hồi lại %1$s phút dùng</string>
-    <string name="nq_che_do_tru_nghi">Trừ quãng tắt dài nhất vào lần nghỉ bắt buộc sau đó</string>
-    <string name="nq_che_do_ghi_chu">Chỉ tính những lần tắt màn hình từ 1 phút trở lên.</string>
-    <string name="nq_da_tru">Bạn đã tắt màn hình %1$s trước đó, nên chỉ cần nghỉ thêm phần còn lại.</string>
-    <string name="nq_bo_qua_nghi">Đã nghỉ đủ, bắt đầu đợt mới</string>
-    <string name="nq_bo_qua_nghi_noi">Bạn đã tắt màn hình %1$s trước đó — gần đủ quãng nghỉ, nên không khoá nữa.</string>
-
-    <string name="nghi_bat_buoc">ĐANG NGHỈ BẮT BUỘC</string>
-    <string name="nq_loi_nhac">Đứng dậy đi lại, uống nước, nhìn ra xa 20 giây.\nHết giờ màn hình này tự tan.</string>
-    <string name="nq_thong_ke">Hôm nay đã dùng %1$s, qua %2$d đợt nghỉ</string>
+    <!-- Lớp phủ -->
+    <string name="cb_tieu_de">Còn %1$d phút nữa là phải nghỉ</string>
+    <string name="cb_noi">Sẽ nghỉ %1$d phút. Lưu lại việc đang làm.</string>
+    <string name="da_hieu">Đã hiểu</string>
+    <string name="giay_nua_nghi">giây nữa phải nghỉ</string>
     <string name="thoat_khan_cap">Thoát khẩn cấp</string>
-    <string name="thoat_khan_cap_con">Thoát khẩn cấp (còn %1$d lượt)</string>
-    <string name="xac_nhan_khan_cap">Bấm lần nữa để xác nhận</string>
-    <string name="nq_sap_het">Sắp hết đợt dùng</string>
-    <string name="nq_sap_het_noi">Còn %1$d phút nữa là phải nghỉ %2$d phút. Kết thúc việc đang làm đi.</string>
+    <string name="thoat_phu">Bỏ lần nghỉ này. Còn %1$d lượt hôm nay.</string>
+    <string name="dung_tiep">Dùng tiếp %1$d phút</string>
+    <string name="bam_lan_nua">Bấm lần nữa để thoát</string>
+    <string name="het_luot">Hết lượt thoát, có lại lúc 0:00</string>
+    <string name="da_thoat">Bắt đầu đợt mới %1$d phút. Hôm nay còn %2$d lượt thoát.</string>
+    <string name="dang_nghi">Đang nghỉ</string>
+    <string name="dang_nghi_con">Đang nghỉ, còn</string>
+    <string name="loi_nhac">Đứng dậy đi lại, uống nước,\nnhìn ra xa 20 giây.\nHết giờ màn hình tự mở.</string>
+    <string name="da_tru">Bạn đã tắt màn hình %1$s trước đó nên lần này nghỉ ngắn hơn.</string>
+    <string name="bo_qua_nghi">Bạn vừa nghỉ gần đủ rồi, bắt đầu đợt mới %1$d phút</string>
 
-    <string name="nut_thong_ke">Xem thống kê hôm nay</string>
-    <string name="thong_ke">Thống kê hôm nay</string>
-    <string name="thong_ke_noi">Tổng thời gian dùng: %1$s\nSố đợt nghỉ bắt buộc: %2$d\nSố lần thoát khẩn cấp: %3$d\n\nĐợt hiện tại đã dùng: %4$s / %5$d phút</string>
+    <!-- Thông báo -->
+    <string name="kenh_nen">Chạy nền</string>
+    <string name="kenh_canh_bao">Cảnh báo và nghỉ xong</string>
+    <string name="tb_nen">Đang bật: dùng %1$d phút, nghỉ %2$d phút</string>
+    <string name="het_nghi">Nghỉ xong rồi</string>
+    <string name="het_nghi_noi">Bạn được dùng tiếp %1$d phút.</string>
+    <string name="mat_quyen">Mất quyền hiện màn nghỉ</string>
+    <string name="mat_quyen_noi">Vẫn đang trong giờ nghỉ nên màn hình sẽ tự tắt. Bấm vào đây để cấp lại quyền.</string>
 
-    <string name="loi_nq_phut_dung">Thời lượng mỗi đợt phải là số phút từ 1 trở lên.</string>
-    <string name="loi_nq_phut_nghi">Thời gian nghỉ phải là số phút từ 1 trở lên.</string>
-    <string name="loi_nq_phut_reset">Ngưỡng nghỉ để reset phải là số phút từ 1 trở lên.</string>
-    <string name="loi_nq_canh_bao">Mốc cảnh báo phải là số phút từ 0 trở lên và nhỏ hơn thời lượng mỗi đợt.</string>
-    <string name="loi_nq_gio">Khung giờ áp dụng phải đúng dạng HH:mm.</string>
-    <string name="loi_nq_khan_cap">Số lần thoát khẩn cấp phải là số từ 0 trở lên.</string>
+    <!-- Quyền tắt màn hình -->
+    <string name="giai_thich_quan_tri">Chỉ dùng một việc: tắt màn hình khi tới giờ nghỉ. Không xoá dữ liệu, không đổi mật khẩu máy.</string>
+    <string name="canh_bao_go_quyen">Gỡ quyền này thì app không tắt được màn hình khi tới giờ nghỉ nữa.</string>
 
-    <!-- ============ MODULE GIẤC NGỦ ============ -->
-
-    <string name="ten_day_du">Thời gian biểu</string>
-    <string name="tab_ghi_nhan">Ghi nhận</string>
-    <string name="tab_thong_ke">Thống kê</string>
-    <string name="tab_cai_dat">Cài đặt</string>
-    <string name="tab_may">Khoá máy</string>
-
-    <string name="chua_ket_noi">Chưa kết nối</string>
-    <string name="dang_gui">Đang gửi…</string>
-    <string name="cho_gui">Chờ gửi %1$d</string>
-    <string name="da_dong_bo">Đã đồng bộ</string>
-    <string name="loi_gui">Lỗi gửi</string>
-    <string name="phu_de_muc_tieu">Giấc ngủ · mục tiêu trước %1$s</string>
-
-    <string name="quy_thuong_phat">Quỹ thưởng phạt</string>
-    <string name="chuoi_ky_luat">Chuỗi kỷ luật</string>
-    <string name="chuoi_ngay">%1$d ngày</string>
-    <string name="chuan_bi_ngu">Chuẩn bị ngủ</string>
-    <string name="chuan_bi_ngu_dem">Chuẩn bị ngủ (%1$d/%2$d)</string>
-    <string name="goi_y_buoc_chua_xong">Làm đủ cả %1$d bước (khoảng %2$d phút) để được thưởng thêm %3$s.</string>
-    <string name="goi_y_buoc_xong">Xong hết! Đêm nay được cộng thêm %1$s.</string>
-    <string name="chua_co_buoc">Chưa có bước nào. Thêm ở tab Cài đặt.</string>
-
-    <string name="ghi_nhan_dem">Ghi nhận đêm nay</string>
-    <string name="nhan_dem">Đêm (YYYY-MM-DD)</string>
-    <string name="nhan_gio_len_giuong">Giờ lên giường</string>
-    <string name="nhan_gio_day">Giờ thức dậy</string>
-    <string name="chon_gio_de_xem">Nhập giờ để xem mức thưởng/phạt.</string>
-    <string name="nut_bay_gio">Bây giờ</string>
-    <string name="nut_xac_nhan">Xác nhận</string>
-    <string name="gan_day">Gần đây</string>
-    <string name="chua_ghi_dem_nao">Chưa ghi đêm nào. Bấm "Bây giờ" rồi "Xác nhận" khi lên giường.</string>
-
-    <string name="con_den_gio">Còn %1$s nữa tới giờ mục tiêu %2$s</string>
-    <string name="da_qua_gio">Đã quá giờ mục tiêu %1$s — %2$s</string>
-    <string name="dem_nay_da_ghi">Đêm nay đã ghi lúc %1$s</string>
-
-    <string name="gio_ngu_14_dem">Giờ ngủ 14 đêm gần nhất</string>
-    <string name="cot_cao_la_muon">Cột càng cao là đi ngủ càng muộn. Đỏ là đêm bị mất chuỗi.</string>
-    <string name="thuong_thang_nay">Thưởng tháng này</string>
-    <string name="phat_thang_nay">Phạt tháng này</string>
-    <string name="nut_keo_ve">Tải từ Sheet</string>
-    <string name="nut_xuat_csv">Xuất CSV</string>
-    <string name="toan_bo_lich_su">Toàn bộ lịch sử</string>
-    <string name="tk_chi_tiet">Số đêm đã ghi: %1$d\nTỉ lệ đúng giờ: %2$d%%\nGiờ ngủ trung bình: %3$s\nThời lượng ngủ TB: %4$s\nChuỗi dài nhất: %5$d ngày\nChuỗi hiện tại: %6$d ngày\nTổng quỹ: %7$s</string>
-
-    <string name="dong_bo_google_sheets">Đồng bộ Google Sheets</string>
-    <string name="goi_y_url">Dán URL Web App một lần. URL nằm trong máy bạn, không bao giờ lên GitHub.</string>
-    <string name="mau_url">https://script.google.com/macros/s/…/exec</string>
-    <string name="nut_kiem_tra">Kiểm tra</string>
-    <string name="nut_luu_url">Lưu URL</string>
-    <string name="chua_kiem_tra">Chưa kiểm tra kết nối.</string>
+    <!-- Bảng thông tin -->
+    <string name="tt_dich_vu">Dịch vụ nền</string>
+    <string name="tt_chay">đang chạy</string>
+    <string name="tt_khong_chay">không chạy</string>
+    <string name="tt_co">đã bật</string>
+    <string name="tt_thieu">chưa bật</string>
+    <string name="tt_ne_tranh">Số lần mất quyền giữa giờ nghỉ hôm nay: %1$d</string>
+    <string name="tt_phien_ban">Phiên bản %1$s</string>
+    <string name="nut_dong">Đóng</string>
+    <string name="nut_nhat_ky">Nhật ký</string>
+    <string name="nut_kiem_tra">Cập nhật</string>
+    <string name="nhat_ky_trong">Chưa có gì được ghi.</string>
     <string name="dang_kiem_tra">Đang kiểm tra…</string>
-    <string name="url_sai_dinh_dang">URL phải bắt đầu bằng https://script.google.com/ và kết thúc bằng /exec</string>
-
-    <string name="moc_thuong_phat">Mốc thưởng phạt</string>
-    <string name="goi_y_moc">Ngủ trước mốc nào thì ăn tiền của mốc đó. Giờ sau nửa đêm ghi 24:00 đến 27:00.</string>
-    <string name="nut_them_moc">+ Thêm mốc</string>
-    <string name="nhan_phat_moi_gio">Vượt mốc cuối, phạt thêm mỗi giờ (VNĐ)</string>
-    <string name="nhan_truoc_gio_nay">Ngủ trước — chuỗi +1</string>
-    <string name="nhan_mat_chuoi_sau">Muộn hơn — mất chuỗi</string>
-    <string name="thuong_moc_chuoi">Thưởng mốc chuỗi</string>
-    <string name="nut_them_moc_chuoi">+ Thêm mốc chuỗi</string>
-    <string name="cac_buoc_chuan_bi">Các bước chuẩn bị ngủ</string>
-    <string name="nut_them_buoc">+ Thêm bước</string>
-    <string name="nhan_thuong_thoi_quen">Thưởng đủ (đ)</string>
-    <string name="nhan_nhac_luc">Nhắc tối lúc</string>
-    <string name="nhan_nhac_sang_luc">Nhắc sáng lúc</string>
-    <string name="nhac_sang_tat">tắt</string>
-    <string name="nhac_sang_giai_thich">Nhắc sáng: thông báo ghi giờ lên giường đêm qua, gợi ý theo lần buông máy cuối cùng (màn hình sáng mà còn khoá thì không tính). Giữ lâu vào ô để tắt.</string>
-    <string name="gn_tieu_de">Ghi nhanh đêm %1$s</string>
-    <string name="gn_gio_len_giuong">Giờ lên giường</string>
-    <string name="gn_gio_day">Giờ dậy (để trống nếu không ghi)</string>
-    <string name="gn_goi_y_theo_may">Gợi ý %1$s theo lần buông máy cuối cùng tối qua. Bấm vào giờ để sửa.</string>
-    <string name="gn_khong_goi_y">Chưa đủ dữ liệu dùng máy để gợi ý — điền giờ mặc định. Bấm vào giờ để sửa.</string>
-    <string name="gn_ghi">Ghi</string>
-    <string name="gn_sua_chi_tiet">Sửa chi tiết</string>
-    <string name="gn_da_ghi_roi">Đêm %1$s đã ghi rồi (lên giường %2$s). Sửa trong danh sách gần đây nếu cần.</string>
-    <string name="nut_luu_cai_dat_ngu">Lưu cài đặt giấc ngủ</string>
-    <string name="nut_quyen_thong_bao">Bật quyền thông báo</string>
-    <string name="nut_xoa">Xoá</string>
-
-    <string name="da_ghi_nhan">Đã ghi nhận</string>
-    <string name="da_ghi_bi_phat">Đã ghi nhận (bị phạt)</string>
-    <string name="ket_qua_dem">%1$s · chuỗi %2$d ngày</string>
-    <string name="thieu_du_lieu">Hãy nhập đêm và giờ lên giường.</string>
-    <string name="gio_sai">Giờ phải đúng dạng HH:mm, ví dụ 22:30.</string>
-    <string name="dem_sai">Đêm phải đúng dạng YYYY-MM-DD.</string>
-    <string name="ghi_de_dem">Đêm %1$s đã có dữ liệu (%2$s). Ghi đè?</string>
-    <string name="xoa_dem_hoi">Xoá đêm %1$s?</string>
-    <string name="da_xoa_dem">Đã xoá đêm %1$s.</string>
-    <string name="da_luu_cai_dat">Đã lưu cài đặt giấc ngủ.</string>
-    <string name="da_keo_ve">Đã tải về %1$d đêm từ Google Sheets.</string>
-    <string name="chua_dat_url">Chưa dán URL Web App ở tab Cài đặt.</string>
-    <string name="chuoi_sau_khi_ghi">Chuỗi sau khi ghi: %1$d ngày</string>
-    <string name="thuong_them">%1$s +%2$s</string>
-    <string name="thoi_quen_them">Thói quen +%1$s</string>
-    <string name="loi_tat_ghi_ngay">Ghi ngay</string>
-    <string name="loi_tat_ghi_ngay_dai">Ghi giờ lên giường ngay bây giờ</string>
-    <string name="loi_tat_chuan_bi">Chuẩn bị</string>
-    <string name="loi_tat_chuan_bi_dai">Mở checklist chuẩn bị ngủ</string>
-    <string name="dem_nay">Đêm nay</string>
-    <string name="muon_bao_lau">Muộn %1$s</string>
-    <string name="xoa_sheet_that_bai">Đã xoá trên máy nhưng chưa xoá được đêm %1$s trên Sheet: %2$s</string>
-
-    <!-- ============ GIAO DIỆN MỚI ============ -->
-
-    <string name="ngay">ngày</string>
-    <string name="mau_gio">--:--</string>
-    <string name="tong_quan">Tổng quan</string>
-    <string name="dung_gio">Đúng giờ</string>
-    <string name="tre_gio">Trễ giờ</string>
-    <string name="khong_ghi">Không ghi</string>
-
-    <string name="hinh_ghi_nhan">🌙</string>
-    <string name="hinh_thong_ke">📊</string>
-    <string name="hinh_cai_dat">⚙️</string>
-    <string name="hinh_khoa_may">🔒</string>
-
-    <string name="nhan_url">URL Web App (kết thúc bằng /exec)</string>
-    <string name="cot_truoc">TRƯỚC</string>
-    <string name="cot_tien">TIỀN (₫)</string>
-    <string name="cot_thong_diep">THÔNG ĐIỆP</string>
-    <string name="goi_y_moc_chuoi">Giữ chuỗi đủ số ngày bên trái thì được thưởng thêm số tiền bên phải.</string>
-
-    <string name="nhom_khoa_theo_gio">Khoá theo giờ</string>
-    <string name="khoa_theo_gio_bat">Bật khoá theo giờ</string>
-    <string name="khoa_theo_gio_dang_tat">Khoá theo giờ: đang tắt</string>
-    <string name="chan_am_thanh_bat">Tự tắt tiếng app khác lúc khoá đêm và nghỉ bắt buộc</string>
-    <string name="nhan_gio_khoa_ngan">Giờ khoá lần đầu</string>
-    <string name="nhan_gio_ket_thuc_ngan">Giờ thôi khoá</string>
-    <string name="nhan_nq_phut_dung_ngan">Dùng mỗi đợt (phút)</string>
-    <string name="nhan_nq_phut_nghi_ngan">Nghỉ bắt buộc (phút)</string>
-    <string name="nhan_nq_phut_reset_ngan">Nghỉ để reset (phút)</string>
-    <string name="nhan_nq_canh_bao_ngan">Cảnh báo trước (phút)</string>
-
-    <!-- Thẻ "đêm nay / đêm qua" -->
-    <string name="dem_qua">Đêm qua</string>
-    <string name="da_ghi_luc">Đã ghi lúc %1$s</string>
-    <string name="nua_toi_gio">nữa tới giờ mục tiêu %1$s</string>
-    <string name="muon_hon_gio">Đã quá giờ mục tiêu %1$s</string>
-    <string name="chua_ghi">Chưa ghi</string>
-    <string name="ghi_bu_di">Bấm "Bây giờ" rồi "Xác nhận" để ghi bù.</string>
-    <string name="chon_gio_len_giuong">Chọn giờ lên giường</string>
-    <string name="chon_gio_thuc_day">Chọn giờ thức dậy</string>
-    <string name="chon_dem">Chọn đêm</string>
-
-    <!-- Tự cập nhật -->
-    <string name="nhom_cap_nhat">Phiên bản và cập nhật</string>
-    <string name="phien_ban_dang_dung">Đang dùng bản %1$s</string>
-    <string name="nut_kiem_tra_cap_nhat">Kiểm tra bản mới</string>
-    <string name="dang_kiem_tra_cn">Đang kiểm tra…</string>
-    <string name="da_moi_nhat">Đang dùng bản mới nhất.</string>
-    <string name="co_ban_moi">Có bản %1$s. %2$s</string>
-    <string name="nut_tai_cai">Tải và cài bản %1$s</string>
-    <string name="dang_tai_cn">Đang tải… %1$d%%</string>
+    <string name="da_moi_nhat">Đang dùng bản mới nhất</string>
+    <string name="co_ban_moi">Có bản %1$s</string>
+    <string name="nut_tai_cai">Tải và cài</string>
+    <string name="de_sau">Để sau</string>
+    <string name="dang_tai">Đang tải bản mới…</string>
     <string name="loi_cap_nhat">Không kiểm tra được: %1$s</string>
-    <string name="goi_y_cap_nhat">Android không cho ứng dụng tự cài đè chính nó, nên app chỉ tải sẵn rồi mở trình cài đặt — bạn bấm Cài đặt một lần là xong.</string>
-
-    <!-- Đồng hồ đếm ngược trước khi tắt màn hình -->
-    <string name="giay_nua">giây nữa</string>
-    <string name="sap_tat_man_hinh">SẮP TẮT MÀN HÌNH</string>
-    <string name="sap_het_dot_dung">HẾT ĐỢT DÙNG</string>
-
-    <!-- Nút i: tình trạng đầy đủ -->
-    <string name="nut_thong_tin">i</string>
-    <string name="tinh_trang_day_du">Tình trạng đầy đủ</string>
-
-    <!-- Gỡ quyền lớp phủ giữa quãng nghỉ -->
-    <string name="mat_quyen_lop_phu">Đã tắt quyền hiển thị của Thời gian biểu</string>
-    <string name="mat_quyen_lop_phu_noi">Quãng nghỉ vẫn còn hiệu lực. Không dựng được màn chắn thì màn hình sẽ tự tắt cho tới hết giờ nghỉ. Bấm vào đây để bật lại quyền.</string>
 </resources>

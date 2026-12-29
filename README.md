@@ -2,17 +2,14 @@
 
 Thời gian biểu cá nhân, giữ kỷ luật bằng tiền và bằng khoá máy.
 
-Ba mặt của **cùng một ứng dụng**, dùng chung một Google Sheet:
+Từ 2026-12-29 bản Android chỉ còn tính năng dùng ngắt quãng và đứng riêng; phần
+giấc ngủ còn ở bản web, phần khoá máy theo giờ còn ở bản Windows.
 
 | Nơi | Có gì | Dùng khi |
 |---|---|---|
-| [`android/`](android/) | **Bản chính.** Giấc ngủ + khoá máy theo giờ + dùng ngắt quãng | hằng ngày, trên điện thoại |
+| [`android/`](android/) | App "Dùng ngắt quãng" | hằng ngày, trên điện thoại |
 | [`desktop/`](desktop/) | Khoá máy tính theo giờ | tối, khi ngồi máy tính |
-| gốc repo | Bản web (PWA) của module Giấc ngủ | xem trên máy tính, hoặc khi chưa cài APK |
-
-Bản Android là bản chính vì nó chạy nền thật: nhắc nhở đúng giờ và đồng bộ lên
-Sheet kể cả khi không mở trình duyệt, việc mà PWA không làm được. Bản web giữ lại
-để xem trên máy tính, cùng đọc ghi một Google Sheet nên số liệu luôn khớp.
+| gốc repo | Bản web (PWA) của module Giấc ngủ | ghi và xem giấc ngủ |
 
 ## Ba module
 
@@ -21,7 +18,7 @@ chuỗi ngày kỷ luật, làm đủ checklist chuẩn bị ngủ thì được
 lịch sử đồng bộ lên Google Sheets.
 
 **Khoá máy** — tới giờ đã hẹn thì tắt màn hình, mở lại phải nhập mã dài hai lần
-cách nhau 15 giây, sau đó cứ 15 phút lại khoá tiếp. Có cả trên Android và Windows.
+cách nhau 15 giây, sau đó cứ 15 phút lại khoá tiếp. Chỉ có trên Windows.
 
 **Dùng ngắt quãng** (Android) — chỉ tính thời gian màn hình bật; dùng đủ hạn mức
 thì bắt nghỉ. Chống việc trôi cả tiếng trong TikTok hay Shorts.
@@ -45,10 +42,7 @@ thì bắt nghỉ. Chống việc trôi cả tiếng trong TikTok hay Shorts.
 ### 2. Điện thoại
 
 Cài [`android/dist-apk/ThoiGianBieu.apk`](android/dist-apk/ThoiGianBieu.apk),
-mở app, vào tab **Cài đặt** dán URL Web App rồi bấm **Kiểm tra**.
-
-Muốn dùng khoá máy và dùng ngắt quãng thì sang tab **Khoá máy**, bật ba quyền và
-đặt mã. Xem [`android/README.md`](android/README.md).
+mở app và làm theo các bước ở đầu màn hình. Xem [`android/README.md`](android/README.md).
 
 ### 3. Máy tính
 
@@ -85,11 +79,7 @@ css/ js/     giao diện và luật của bản web
 sw.js        service worker, chạy offline
 ```
 
-Luật giấc ngủ tồn tại hai bản: [`js/rules.js`](js/rules.js) cho web và
-[`android/…/LuatGiacNgu.java`](android/app/src/main/java/com/thoigianbieu/kiemsoat/LuatGiacNgu.java)
-cho Android. Hai bản được đối chiếu tự động: chạy cùng một bộ 90 trường hợp qua
-cả hai và so từng dòng, phải khớp tuyệt đối. Sửa luật ở một bên thì phải sửa bên
-kia rồi chạy lại phép đối chiếu đó.
+Luật giấc ngủ nằm trong [`js/rules.js`](js/rules.js).
 
 ## Bảo mật
 

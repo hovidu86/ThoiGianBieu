@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/dai_dem_nguoc"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="16dp"
+    android:paddingTop="10dp"
+    android:paddingRight="14dp"
+    android:paddingBottom="10dp">
+
+    <TextView
+        android:id="@+id/dem_so"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFeatureSettings="tnum"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:minWidth="68dp"
+        android:textColor="@color/vang"
+        android:textSize="56dp"
+        android:textStyle="bold" />
+
+    <TextView
+        style="@style/Nhan"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="10dp"
+        android:accessibilityLiveRegion="assertive"
+        android:text="@string/giay_nua_nghi" />
+
+    <Button
+        android:id="@+id/nut_thoat"
+        style="@style/NutThoat"
+        android:maxWidth="160dp"
+        android:minHeight="56dp"
+        android:text="@string/thoat_khan_cap" />
+</LinearLayout>

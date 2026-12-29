@@ -41,6 +41,15 @@ public class NgatQuang {
      */
     public static final long NGUONG_BO_NGHI = 30_000L;
 
+    /** Siết hạn mức xuống dưới mức đã dùng thì được dùng nốt chừng này. */
+    public static final long HAN_AN = 60_000L;
+
+    /**
+     * Tắt app hoặc hết khung giờ rồi đếm lại trong vòng chừng này thì giữ
+     * nguyên bộ đếm cũ, để tắt đi bật lại không thành cách xin đợt mới.
+     */
+    public static final long GIU_BO_DEM = 60 * 60_000L;
+
     private final CauHinh ch;
 
     public NgatQuang(CauHinh ch) {
@@ -114,7 +123,17 @@ public class NgatQuang {
 
     /** Màn hình vừa bật và máy đã mở khoá: bắt đầu tính giờ. */
     public void batDauDung(long bayGio) {
+        long ngung = ch.nqLucNgung();
+        if (ngung > 0) {
+            ch.nqDatLucNgung(0);
+            if (bayGio - ngung >= GIU_BO_DEM || bayGio < ngung) {
+                ch.nqDatNghiDaiNhat(0);
+                ch.nqDatTrangThai(0, bayGio, 0);
+                return;
+            }
+        }
         long batDauCu = ch.nqBatDauPhien();
+        if (batDauCu > bayGio) batDauCu = bayGio;   // đồng hồ bị vặn lùi
         if (batDauCu > 0 && bayGio - batDauCu <= NGUONG_TIN_PHIEN_MO) {
             // Phiên trước còn đang mở, khoảng cách ngắn: dịch vụ bị hệ thống
             // giết giữa lúc màn hình đang bật rồi dựng lại ngay. Chốt nốt
@@ -177,9 +196,10 @@ public class NgatQuang {
     /** Coi như đã nghỉ đủ: chốt thống kê, bộ đếm về 0, KHÔNG khoá. */
     public void boQuaNghi(long bayGio) {
         long batDau = ch.nqBatDauPhien();
-        if (batDau > 0) ch.nqCongThemHomNay(Math.max(0, bayGio - batDau));
+        if (batDau > 0) ch.nqCongThemHomNay(quangVuaDung(batDau, bayGio));
         ch.nqDatNghiDaiNhat(0);
         ch.nqDatNghiDaTru(0);
+        ch.nqDatHanAn(0);
         // Màn hình vẫn đang bật, phiên mới mở ngay từ bây giờ.
         ch.nqDatTrangThai(0, bayGio, ch.nqLucTatManHinh());
     }
@@ -194,10 +214,34 @@ public class NgatQuang {
     public void checkpoint(long bayGio) {
         long batDau = ch.nqBatDauPhien();
         if (batDau <= 0) return;
-        long them = bayGio - batDau;
-        if (them <= 0) return;
+        long them = quangVuaDung(batDau, bayGio);
+        if (batDau == bayGio) return;
         ch.nqDatTrangThai(ch.nqDaDungMs() + them, bayGio, ch.nqLucTatManHinh());
         ch.nqCongThemHomNay(them);
+    }
+
+    /**
+     * Quãng từ lần chốt trước tới giờ. Nhịp soát thưa nhất 90 giây một lần nên
+     * quãng thật không thể dài hơn {@link #NGUONG_TIN_PHIEN_MO}; dài hơn (hoặc
+     * âm) là đồng hồ bị vặn.
+     */
+    private static long quangVuaDung(long batDau, long bayGio) {
+        return Math.max(0, Math.min(NGUONG_TIN_PHIEN_MO, bayGio - batDau));
+    }
+
+    /**
+     * Thôi đếm trong lúc màn hình vẫn sáng: vừa tắt app hoặc vừa hết khung giờ.
+     * Đóng phiên lại, nếu không thì cả quãng dùng sau đó bị cộng vào lúc tắt
+     * màn hình. Không ghi mốc tắt màn hình: màn hình có tắt đâu mà tính là nghỉ.
+     */
+    public void ngungDem(long bayGio) {
+        if (ch.nqLucNgung() > 0) return;
+        long batDau = ch.nqBatDauPhien();
+        long them = batDau > 0 ? quangVuaDung(batDau, bayGio) : 0;
+        ch.nqDatTrangThai(ch.nqDaDungMs() + them, 0, 0);
+        ch.nqCongThemHomNay(them);
+        ch.nqDatHanAn(0);
+        ch.nqDatLucNgung(bayGio);
     }
 
     /** Màn hình tắt: chốt quãng vừa dùng vào bộ đếm cộng dồn. */
@@ -212,7 +256,7 @@ public class NgatQuang {
             ch.nqDatTrangThai(ch.nqDaDungMs(), 0, lucTat > 0 ? lucTat : bayGio);
             return;
         }
-        long them = Math.max(0, bayGio - batDau);
+        long them = quangVuaDung(batDau, bayGio);
         ch.nqDatTrangThai(ch.nqDaDungMs() + them, 0, bayGio);
         ch.nqCongThemHomNay(them);
     }
@@ -224,7 +268,24 @@ public class NgatQuang {
 
     /** Còn được dùng bao lâu nữa trong đợt này. Âm nghĩa là đã quá hạn. */
     public long conLai(long bayGio) {
-        return conLaiMs(ch.nqDaDungMs(), ch.nqBatDauPhien(), bayGio, ch.nqPhutDung());
+        long con = conLaiMs(ch.nqDaDungMs(), ch.nqBatDauPhien(), bayGio, ch.nqPhutDung());
+        long an = ch.nqHanAn() - bayGio;
+        // Quá HAN_AN nghĩa là đồng hồ bị vặn lùi, bỏ qua.
+        return an > 0 && an <= HAN_AN ? Math.max(con, an) : con;
+    }
+
+    /**
+     * Vừa đổi hạn mức. Mức mới đã dùng lố thì cho dùng nốt tối đa một phút để
+     * kịp lưu việc, chứ không khoá ngay dưới ngón tay — nhưng không bao giờ cho
+     * nhiều hơn phần còn lại theo mức cũ, kẻo siết từng nấc lại thành câu giờ.
+     */
+    public void doiHanMuc(long bayGio, int phutDungCu) {
+        long anCu = ch.nqHanAn() - bayGio;
+        long cu = conLaiMs(ch.nqDaDungMs(), ch.nqBatDauPhien(), bayGio, phutDungCu);
+        if (anCu > 0 && anCu <= HAN_AN) cu = Math.max(cu, anCu);
+        long moi = conLaiMs(ch.nqDaDungMs(), ch.nqBatDauPhien(), bayGio, ch.nqPhutDung());
+        long cho = Math.min(HAN_AN, cu);
+        ch.nqDatHanAn(moi < cho ? bayGio + cho : 0);
     }
 
     public boolean toiHan(long bayGio) {
@@ -245,9 +306,11 @@ public class NgatQuang {
         // này thì một mạch dùng 15 phút liền sẽ hiện "hôm nay đã dùng 0 phút"
         // ngay bên cạnh "số đợt nghỉ: 1".
         long batDau = ch.nqBatDauPhien();
-        if (batDau > 0) ch.nqCongThemHomNay(Math.max(0, bayGio - batDau));
+        if (batDau > 0) ch.nqCongThemHomNay(quangVuaDung(batDau, bayGio));
 
         long nghi = doDaiNghi();
+        ch.nqDatDoDaiNghi(nghi);
+        ch.nqDatHanAn(0);
         ch.nqDatNghiDaTru(ch.nqPhutNghi() * 60_000L - nghi);
         ch.nqDatKetThucNghi(bayGio + nghi);
         ch.nqDatTrangThai(0, 0, bayGio);
@@ -255,12 +318,42 @@ public class NgatQuang {
         ch.nqTangSoDot();
     }
 
-    /** Hết giờ nghỉ, hoặc người dùng thoát khẩn cấp. */
-    public void ketThucNghi(long bayGio) {
+    /**
+     * Đồng hồ bị vặn lùi giữa quãng nghỉ thì quãng đó dài thêm đúng bấy nhiêu.
+     * Phần còn lại không bao giờ được vượt độ dài đã định.
+     */
+    public void chinhDongHo(long bayGio) {
+        long dai = ch.nqDoDaiNghi() > 0 ? ch.nqDoDaiNghi() : ch.nqPhutNghi() * 60_000L;
+        if (ch.nqKetThucNghi() - bayGio > dai) ch.nqDatKetThucNghi(bayGio + dai);
+    }
+
+    /**
+     * Hết quãng nghỉ. Chỉ mở phiên dùng mới khi người dùng thật sự đang dùng
+     * máy: nghỉ xong lúc màn hình còn tắt mà mở phiên thì cả quãng máy nằm im
+     * sau đó sẽ bị tính là đã dùng.
+     */
+    public void ketThucNghi(long bayGio, boolean dangDungMay) {
         ch.nqDatKetThucNghi(0);
         ch.nqDatNghiDaTru(0);
         ch.nqDatNghiDaiNhat(0);
-        ch.nqDatTrangThai(0, bayGio, bayGio);
+        ch.nqDatTrangThai(0, dangDungMay ? bayGio : 0, bayGio);
+    }
+
+    /**
+     * Thoát khẩn cấp, trước hay giữa quãng nghỉ đều được: chốt phiên vào thống
+     * kê, trừ một lượt, mở đợt mới đủ phút.
+     */
+    public void thoatKhanCap(long bayGio, boolean dangDungMay) {
+        checkpoint(bayGio);
+        ch.nqTangSoKhanCap();
+        ch.nqDatHanAn(0);
+        ketThucNghi(bayGio, dangDungMay);
+    }
+
+    /** Tổng đã dùng hôm nay, kể cả phiên đang mở. */
+    public long tongHomNay(long bayGio) {
+        long batDau = ch.nqBatDauPhien();
+        return ch.nqTongHomNay() + (batDau > 0 ? quangVuaDung(batDau, bayGio) : 0);
     }
 
     public boolean conLuotKhanCap() {

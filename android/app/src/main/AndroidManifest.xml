@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Lớp phủ đòi mã: nhờ quyền này mà lớp phủ hiện được đè lên mọi thứ,
-         kể cả màn hình chính, sau khi người dùng mở khoá điện thoại. -->
+    <!-- Cảnh báo, đếm ngược và màn nghỉ đều là lớp phủ đè lên mọi ứng dụng. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
-    <!-- Đồng bộ với Google Apps Script Web App -->
+    <!-- Chỉ dùng để tìm và tải bản mới của chính app. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
@@ -16,7 +14,6 @@
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!-- Tự tải và mở trình cài đặt khi có bản mới. Android không cho app tự cài
@@ -26,23 +23,20 @@
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/ten_day_du"
+        android:label="@string/ten_app"
         android:supportsRtl="false"
         android:theme="@style/GiaoDien">
 
         <activity
             android:name=".ChinhActivity"
             android:exported="true"
-            android:label="@string/ten_day_du"
+            android:label="@string/ten_app"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/loi_tat" />
         </activity>
 
         <!-- stopWithTask=false: vuốt app khỏi danh sách gần đây thì dịch vụ
@@ -55,7 +49,7 @@
             android:stopWithTask="false">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Khoa man hinh theo thoi gian bieu da hen" />
+                android:value="Dem thoi gian dung may va bat nghi khi het han muc" />
         </service>
 
         <!-- Cấp tệp APK vừa tải cho trình cài đặt. Tự viết thay vì dùng
@@ -68,14 +62,6 @@
 
         <receiver
             android:name=".BaoThucReceiver"
-            android:exported="false" />
-
-        <receiver
-            android:name=".NhacNguReceiver"
-            android:exported="false" />
-
-        <receiver
-            android:name=".GhiNhanhReceiver"
             android:exported="false" />
 
         <receiver

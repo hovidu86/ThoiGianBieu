@@ -1,7 +1,6 @@
 package com.thoigianbieu.kiemsoat;
 
 import android.app.AlertDialog;
-import android.app.DatePickerDialog;
 import android.content.Context;
 import android.graphics.Insets;
 import android.os.Build;
@@ -142,7 +141,7 @@ public class GiaoDien {
             phut = Integer.parseInt(s.substring(2, 4));
         }
         if (gio > 23 || phut > 59) return "";
-        return LuatGiacNgu.hai(gio) + ":" + LuatGiacNgu.hai(phut);
+        return CauHinh.hai(gio) + ":" + CauHinh.hai(phut);
     }
 
     /** Mỗi nấc của bánh xe phút cách nhau chừng này — lẻ phút thì tự làm tròn. */
@@ -179,12 +178,12 @@ public class GiaoDien {
 
         npGio.setMinValue(0);
         npGio.setMaxValue(23);
-        npGio.setFormatter(LuatGiacNgu::hai);
+        npGio.setFormatter(CauHinh::hai);
         npGio.setValue(gio);
 
         int soNac = 60 / BUOC_PHUT;
         String[] nhanPhut = new String[soNac];
-        for (int i = 0; i < soNac; i++) nhanPhut[i] = LuatGiacNgu.hai(i * BUOC_PHUT);
+        for (int i = 0; i < soNac; i++) nhanPhut[i] = CauHinh.hai(i * BUOC_PHUT);
         npPhut.setMinValue(0);
         npPhut.setMaxValue(soNac - 1);
         npPhut.setDisplayedValues(nhanPhut);
@@ -194,38 +193,9 @@ public class GiaoDien {
         new AlertDialog.Builder(ctx)
                 .setView(v)
                 .setPositiveButton(android.R.string.ok, (d, w) ->
-                        xong.nhan(LuatGiacNgu.hai(npGio.getValue())
-                                + ":" + LuatGiacNgu.hai(npPhut.getValue() * BUOC_PHUT)))
+                        xong.nhan(CauHinh.hai(npGio.getValue())
+                                + ":" + CauHinh.hai(npPhut.getValue() * BUOC_PHUT)))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
-    }
-
-    /** Bảng chọn ngày của hệ thống. Vào và ra đều là chuỗi YYYY-MM-DD. */
-    public static void chonNgay(Context ctx, String isoHienTai, final Nhan xong) {
-        Calendar c = Calendar.getInstance();
-        if (isoHienTai != null && isoHienTai.matches("^\\d{4}-\\d{2}-\\d{2}$")) {
-            String[] p = isoHienTai.split("-");
-            c.set(Integer.parseInt(p[0]), Integer.parseInt(p[1]) - 1, Integer.parseInt(p[2]));
-        }
-        new DatePickerDialog(ctx, new DatePickerDialog.OnDateSetListener() {
-            @Override
-            public void onDateSet(android.widget.DatePicker v, int nam, int thang, int ngay) {
-                xong.nhan(nam + "-" + LuatGiacNgu.hai(thang + 1) + "-" + LuatGiacNgu.hai(ngay));
-            }
-        }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
-    }
-
-    /**
-     * Đêm đang xét là đêm đang diễn ra hay đêm hôm qua.
-     *
-     * Từ 18:00 tới 06:00 là "đêm nay" — người ta vẫn gọi 2 giờ sáng là đêm nay.
-     * Còn ban ngày thì cái đêm mà app đang tính chính là đêm vừa qua, gọi
-     * "đêm nay" là sai, đúng như user đã chỉ ra.
-     */
-    public static boolean demDangDienRa(long luc) {
-        Calendar c = Calendar.getInstance();
-        c.setTimeInMillis(luc);
-        int gio = c.get(Calendar.HOUR_OF_DAY);
-        return gio >= LuatGiacNgu.MOC_CHIA_NGAY || gio < 6;
     }
 }

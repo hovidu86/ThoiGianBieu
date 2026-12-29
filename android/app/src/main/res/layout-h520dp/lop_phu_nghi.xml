@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/nen"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <com.thoigianbieu.kiemsoat.VongDem
+            android:id="@+id/nghi_vong"
+            android:layout_width="272dp"
+            android:layout_height="272dp" />
+
+        <TextView
+            android:id="@+id/nghi_nhac"
+            style="@style/Phu"
+            android:layout_width="320dp"
+            android:layout_marginTop="26dp"
+            android:gravity="center"
+            android:lineSpacingExtra="5dp"
+            android:textColor="@color/chu"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/nut_thoat"
+            style="@style/NutThoat"
+            android:layout_marginTop="28dp"
+            android:minWidth="220dp"
+            android:minHeight="54dp"
+            android:text="@string/thoat_khan_cap" />
+    </LinearLayout>
+</ScrollView>
